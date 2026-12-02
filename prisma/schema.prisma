@@ -16,13 +16,14 @@ enum Gender {
 model Roles {
   id              Int               @id @default(autoincrement())
   title           String
-  description     String
+  description     String?
   userRoles       UserRoles[]
   rolePermissions RolePermissions[]
 }
 
 model User {
   id              Int               @id @default(autoincrement())
+  username        String            @unique
   first_name      String
   last_name       String
   phone           String            @unique
@@ -30,7 +31,7 @@ model User {
   profile_image   String?
   gender          Gender
   hashedPassword  String
-  birth_date      DateTime
+  birth_date      String
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   userRoles       UserRoles[]
@@ -50,7 +51,7 @@ model Permissions {
   id              Int               @id @default(autoincrement())
   resource        String
   action          String
-  description     String
+  description     String?
   userPermissions UserPermissions[]
   rolePermissions RolePermissions[]
 }
