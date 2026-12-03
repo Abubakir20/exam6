@@ -14,28 +14,28 @@ enum Gender {
 }
 
 model Roles {
-  id              Int               @id @default(autoincrement())
-  title           String
+  id              Int                @id @default(autoincrement())
+  title           String             @unique
   description     String?
   userRoles       UserRoles[]
-  rolePermissions RolePermissions[]
+  rolePermissions Role_permissions[]
 }
 
 model User {
-  id              Int               @id @default(autoincrement())
-  username        String            @unique
+  id              Int                @id @default(autoincrement())
+  username        String             @unique
   first_name      String
   last_name       String
-  phone           String            @unique
-  email           String            @unique
+  phone           String
+  email           String             @unique
   profile_image   String?
   gender          Gender
   hashedPassword  String
   birth_date      String
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
   userRoles       UserRoles[]
-  userPermissions UserPermissions[]
+  userPermissions User_permissions[]
 }
 
 model UserRoles {
@@ -48,15 +48,15 @@ model UserRoles {
 }
 
 model Permissions {
-  id              Int               @id @default(autoincrement())
+  id              Int                @id @default(autoincrement())
   resource        String
   action          String
   description     String?
-  userPermissions UserPermissions[]
-  rolePermissions RolePermissions[]
+  userPermissions User_permissions[]
+  rolePermissions Role_permissions[]
 }
 
-model UserPermissions {
+model User_permissions {
   user_id        Int
   permissions_id Int
   is_Allowed     Boolean
@@ -67,7 +67,7 @@ model UserPermissions {
   @@id([user_id, permissions_id])
 }
 
-model RolePermissions {
+model Role_permissions {
   role_id        Int
   permissions_id Int
 
@@ -76,3 +76,45 @@ model RolePermissions {
 
   @@id([role_id, permissions_id])
 }
+
+model Languages {
+  id           Int     @id @default(autoincrement())
+  title        String  @unique
+  native_title String  @unique
+  short_code   String  @unique
+  is_rtl       Boolean @default(false)
+
+  pronuncation_categoies Pronuncation_categoies[]
+  partOfSpeeches         Part_of_speech[]
+  propertyCategories     Property_categories[]
+}
+
+model Pronuncation_categoies {
+  id          Int       @id @default(autoincrement())
+  language_id Int
+  title       String
+  description String
+  position    Int       @default(1)
+  languages   Languages @relation(fields: [language_id], references: [id])
+}
+
+model Part_of_speech {
+  id          Int       @id @default(autoincrement())
+  language_id Int
+  title       String
+  short_title String
+  description String
+  position    Int       @default(1)
+  languages   Languages @relation(fields: [language_id], references: [id])
+}
+
+model Property_categories {
+  id                    Int       @id @default(autoincrement())
+  language_id           Int
+  title                 String
+  description           String
+  is_mutually_exclusive Boolean   @default(false)
+  position              Int       @default(1)
+  languages             Languages @relation(fields: [language_id], references: [id])
+}
+

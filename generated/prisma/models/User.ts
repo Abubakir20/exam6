@@ -273,7 +273,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   userRoles?: Prisma.UserRolesListRelationFilter
-  userPermissions?: Prisma.UserPermissionsListRelationFilter
+  userPermissions?: Prisma.User_permissionsListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -290,19 +290,19 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userRoles?: Prisma.UserRolesOrderByRelationAggregateInput
-  userPermissions?: Prisma.UserPermissionsOrderByRelationAggregateInput
+  userPermissions?: Prisma.User_permissionsOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   username?: string
-  phone?: string
   email?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   first_name?: Prisma.StringFilter<"User"> | string
   last_name?: Prisma.StringFilter<"User"> | string
+  phone?: Prisma.StringFilter<"User"> | string
   profile_image?: Prisma.StringNullableFilter<"User"> | string | null
   gender?: Prisma.EnumGenderFilter<"User"> | $Enums.Gender
   hashedPassword?: Prisma.StringFilter<"User"> | string
@@ -310,8 +310,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   userRoles?: Prisma.UserRolesListRelationFilter
-  userPermissions?: Prisma.UserPermissionsListRelationFilter
-}, "id" | "username" | "phone" | "email">
+  userPermissions?: Prisma.User_permissionsListRelationFilter
+}, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -364,7 +364,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   userRoles?: Prisma.UserRolesCreateNestedManyWithoutUserInput
-  userPermissions?: Prisma.UserPermissionsCreateNestedManyWithoutUserInput
+  userPermissions?: Prisma.User_permissionsCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -381,7 +381,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   userRoles?: Prisma.UserRolesUncheckedCreateNestedManyWithoutUserInput
-  userPermissions?: Prisma.UserPermissionsUncheckedCreateNestedManyWithoutUserInput
+  userPermissions?: Prisma.User_permissionsUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -397,7 +397,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userRoles?: Prisma.UserRolesUpdateManyWithoutUserNestedInput
-  userPermissions?: Prisma.UserPermissionsUpdateManyWithoutUserNestedInput
+  userPermissions?: Prisma.User_permissionsUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -414,7 +414,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userRoles?: Prisma.UserRolesUncheckedUpdateManyWithoutUserNestedInput
-  userPermissions?: Prisma.UserPermissionsUncheckedUpdateManyWithoutUserNestedInput
+  userPermissions?: Prisma.User_permissionsUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -567,7 +567,7 @@ export type UserCreateWithoutUserRolesInput = {
   birth_date: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  userPermissions?: Prisma.UserPermissionsCreateNestedManyWithoutUserInput
+  userPermissions?: Prisma.User_permissionsCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -583,7 +583,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   birth_date: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  userPermissions?: Prisma.UserPermissionsUncheckedCreateNestedManyWithoutUserInput
+  userPermissions?: Prisma.User_permissionsUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -614,7 +614,7 @@ export type UserUpdateWithoutUserRolesInput = {
   birth_date?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userPermissions?: Prisma.UserPermissionsUpdateManyWithoutUserNestedInput
+  userPermissions?: Prisma.User_permissionsUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -630,7 +630,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   birth_date?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  userPermissions?: Prisma.UserPermissionsUncheckedUpdateManyWithoutUserNestedInput
+  userPermissions?: Prisma.User_permissionsUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserPermissionsInput = {
@@ -747,7 +747,7 @@ export type UserCountOutputTypeCountUserRolesArgs<ExtArgs extends runtime.Types.
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountUserPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserPermissionsWhereInput
+  where?: Prisma.User_permissionsWhereInput
 }
 
 
@@ -827,7 +827,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     userRoles: Prisma.$UserRolesPayload<ExtArgs>[]
-    userPermissions: Prisma.$UserPermissionsPayload<ExtArgs>[]
+    userPermissions: Prisma.$User_permissionsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1237,7 +1237,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   userRoles<T extends Prisma.User$userRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  userPermissions<T extends Prisma.User$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userPermissions<T extends Prisma.User$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$User_permissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1700,23 +1700,23 @@ export type User$userRolesArgs<ExtArgs extends runtime.Types.Extensions.Internal
  */
 export type User$userPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the UserPermissions
+   * Select specific fields to fetch from the User_permissions
    */
-  select?: Prisma.UserPermissionsSelect<ExtArgs> | null
+  select?: Prisma.User_permissionsSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the UserPermissions
+   * Omit specific fields from the User_permissions
    */
-  omit?: Prisma.UserPermissionsOmit<ExtArgs> | null
+  omit?: Prisma.User_permissionsOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserPermissionsInclude<ExtArgs> | null
-  where?: Prisma.UserPermissionsWhereInput
-  orderBy?: Prisma.UserPermissionsOrderByWithRelationInput | Prisma.UserPermissionsOrderByWithRelationInput[]
-  cursor?: Prisma.UserPermissionsWhereUniqueInput
+  include?: Prisma.User_permissionsInclude<ExtArgs> | null
+  where?: Prisma.User_permissionsWhereInput
+  orderBy?: Prisma.User_permissionsOrderByWithRelationInput | Prisma.User_permissionsOrderByWithRelationInput[]
+  cursor?: Prisma.User_permissionsWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.UserPermissionsScalarFieldEnum | Prisma.UserPermissionsScalarFieldEnum[]
+  distinct?: Prisma.User_permissionsScalarFieldEnum | Prisma.User_permissionsScalarFieldEnum[]
 }
 
 /**

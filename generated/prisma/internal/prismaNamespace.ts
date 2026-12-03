@@ -401,8 +401,12 @@ export const ModelName = {
   User: 'User',
   UserRoles: 'UserRoles',
   Permissions: 'Permissions',
-  UserPermissions: 'UserPermissions',
-  RolePermissions: 'RolePermissions'
+  User_permissions: 'User_permissions',
+  Role_permissions: 'Role_permissions',
+  Languages: 'Languages',
+  Pronuncation_categoies: 'Pronuncation_categoies',
+  Part_of_speech: 'Part_of_speech',
+  Property_categories: 'Property_categories'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "userPermissions" | "rolePermissions"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -718,151 +722,447 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    UserPermissions: {
-      payload: Prisma.$UserPermissionsPayload<ExtArgs>
-      fields: Prisma.UserPermissionsFieldRefs
+    User_permissions: {
+      payload: Prisma.$User_permissionsPayload<ExtArgs>
+      fields: Prisma.User_permissionsFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.UserPermissionsFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload> | null
+          args: Prisma.User_permissionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.UserPermissionsFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         findFirst: {
-          args: Prisma.UserPermissionsFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload> | null
+          args: Prisma.User_permissionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.UserPermissionsFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         findMany: {
-          args: Prisma.UserPermissionsFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>[]
+          args: Prisma.User_permissionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>[]
         }
         create: {
-          args: Prisma.UserPermissionsCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         createMany: {
-          args: Prisma.UserPermissionsCreateManyArgs<ExtArgs>
+          args: Prisma.User_permissionsCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.UserPermissionsCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>[]
+          args: Prisma.User_permissionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>[]
         }
         delete: {
-          args: Prisma.UserPermissionsDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         update: {
-          args: Prisma.UserPermissionsUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         deleteMany: {
-          args: Prisma.UserPermissionsDeleteManyArgs<ExtArgs>
+          args: Prisma.User_permissionsDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.UserPermissionsUpdateManyArgs<ExtArgs>
+          args: Prisma.User_permissionsUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.UserPermissionsUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>[]
+          args: Prisma.User_permissionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>[]
         }
         upsert: {
-          args: Prisma.UserPermissionsUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionsPayload>
+          args: Prisma.User_permissionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$User_permissionsPayload>
         }
         aggregate: {
-          args: Prisma.UserPermissionsAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUserPermissions>
+          args: Prisma.User_permissionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUser_permissions>
         }
         groupBy: {
-          args: Prisma.UserPermissionsGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserPermissionsGroupByOutputType>[]
+          args: Prisma.User_permissionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.User_permissionsGroupByOutputType>[]
         }
         count: {
-          args: Prisma.UserPermissionsCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserPermissionsCountAggregateOutputType> | number
+          args: Prisma.User_permissionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.User_permissionsCountAggregateOutputType> | number
         }
       }
     }
-    RolePermissions: {
-      payload: Prisma.$RolePermissionsPayload<ExtArgs>
-      fields: Prisma.RolePermissionsFieldRefs
+    Role_permissions: {
+      payload: Prisma.$Role_permissionsPayload<ExtArgs>
+      fields: Prisma.Role_permissionsFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.RolePermissionsFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload> | null
+          args: Prisma.Role_permissionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.RolePermissionsFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         findFirst: {
-          args: Prisma.RolePermissionsFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload> | null
+          args: Prisma.Role_permissionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.RolePermissionsFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         findMany: {
-          args: Prisma.RolePermissionsFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>[]
+          args: Prisma.Role_permissionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>[]
         }
         create: {
-          args: Prisma.RolePermissionsCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         createMany: {
-          args: Prisma.RolePermissionsCreateManyArgs<ExtArgs>
+          args: Prisma.Role_permissionsCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.RolePermissionsCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>[]
+          args: Prisma.Role_permissionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>[]
         }
         delete: {
-          args: Prisma.RolePermissionsDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         update: {
-          args: Prisma.RolePermissionsUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         deleteMany: {
-          args: Prisma.RolePermissionsDeleteManyArgs<ExtArgs>
+          args: Prisma.Role_permissionsDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.RolePermissionsUpdateManyArgs<ExtArgs>
+          args: Prisma.Role_permissionsUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.RolePermissionsUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>[]
+          args: Prisma.Role_permissionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>[]
         }
         upsert: {
-          args: Prisma.RolePermissionsUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionsPayload>
+          args: Prisma.Role_permissionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Role_permissionsPayload>
         }
         aggregate: {
-          args: Prisma.RolePermissionsAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRolePermissions>
+          args: Prisma.Role_permissionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRole_permissions>
         }
         groupBy: {
-          args: Prisma.RolePermissionsGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RolePermissionsGroupByOutputType>[]
+          args: Prisma.Role_permissionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Role_permissionsGroupByOutputType>[]
         }
         count: {
-          args: Prisma.RolePermissionsCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RolePermissionsCountAggregateOutputType> | number
+          args: Prisma.Role_permissionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Role_permissionsCountAggregateOutputType> | number
+        }
+      }
+    }
+    Languages: {
+      payload: Prisma.$LanguagesPayload<ExtArgs>
+      fields: Prisma.LanguagesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LanguagesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LanguagesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        findFirst: {
+          args: Prisma.LanguagesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LanguagesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        findMany: {
+          args: Prisma.LanguagesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>[]
+        }
+        create: {
+          args: Prisma.LanguagesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        createMany: {
+          args: Prisma.LanguagesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LanguagesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>[]
+        }
+        delete: {
+          args: Prisma.LanguagesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        update: {
+          args: Prisma.LanguagesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        deleteMany: {
+          args: Prisma.LanguagesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LanguagesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LanguagesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>[]
+        }
+        upsert: {
+          args: Prisma.LanguagesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LanguagesPayload>
+        }
+        aggregate: {
+          args: Prisma.LanguagesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLanguages>
+        }
+        groupBy: {
+          args: Prisma.LanguagesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LanguagesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LanguagesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LanguagesCountAggregateOutputType> | number
+        }
+      }
+    }
+    Pronuncation_categoies: {
+      payload: Prisma.$Pronuncation_categoiesPayload<ExtArgs>
+      fields: Prisma.Pronuncation_categoiesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Pronuncation_categoiesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Pronuncation_categoiesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        findFirst: {
+          args: Prisma.Pronuncation_categoiesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Pronuncation_categoiesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        findMany: {
+          args: Prisma.Pronuncation_categoiesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>[]
+        }
+        create: {
+          args: Prisma.Pronuncation_categoiesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        createMany: {
+          args: Prisma.Pronuncation_categoiesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.Pronuncation_categoiesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>[]
+        }
+        delete: {
+          args: Prisma.Pronuncation_categoiesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        update: {
+          args: Prisma.Pronuncation_categoiesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        deleteMany: {
+          args: Prisma.Pronuncation_categoiesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Pronuncation_categoiesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.Pronuncation_categoiesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>[]
+        }
+        upsert: {
+          args: Prisma.Pronuncation_categoiesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Pronuncation_categoiesPayload>
+        }
+        aggregate: {
+          args: Prisma.Pronuncation_categoiesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePronuncation_categoies>
+        }
+        groupBy: {
+          args: Prisma.Pronuncation_categoiesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Pronuncation_categoiesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Pronuncation_categoiesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Pronuncation_categoiesCountAggregateOutputType> | number
+        }
+      }
+    }
+    Part_of_speech: {
+      payload: Prisma.$Part_of_speechPayload<ExtArgs>
+      fields: Prisma.Part_of_speechFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Part_of_speechFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Part_of_speechFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        findFirst: {
+          args: Prisma.Part_of_speechFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Part_of_speechFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        findMany: {
+          args: Prisma.Part_of_speechFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>[]
+        }
+        create: {
+          args: Prisma.Part_of_speechCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        createMany: {
+          args: Prisma.Part_of_speechCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.Part_of_speechCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>[]
+        }
+        delete: {
+          args: Prisma.Part_of_speechDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        update: {
+          args: Prisma.Part_of_speechUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        deleteMany: {
+          args: Prisma.Part_of_speechDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Part_of_speechUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.Part_of_speechUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>[]
+        }
+        upsert: {
+          args: Prisma.Part_of_speechUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Part_of_speechPayload>
+        }
+        aggregate: {
+          args: Prisma.Part_of_speechAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePart_of_speech>
+        }
+        groupBy: {
+          args: Prisma.Part_of_speechGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Part_of_speechGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Part_of_speechCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Part_of_speechCountAggregateOutputType> | number
+        }
+      }
+    }
+    Property_categories: {
+      payload: Prisma.$Property_categoriesPayload<ExtArgs>
+      fields: Prisma.Property_categoriesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Property_categoriesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Property_categoriesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        findFirst: {
+          args: Prisma.Property_categoriesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Property_categoriesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        findMany: {
+          args: Prisma.Property_categoriesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>[]
+        }
+        create: {
+          args: Prisma.Property_categoriesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        createMany: {
+          args: Prisma.Property_categoriesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.Property_categoriesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>[]
+        }
+        delete: {
+          args: Prisma.Property_categoriesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        update: {
+          args: Prisma.Property_categoriesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        deleteMany: {
+          args: Prisma.Property_categoriesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Property_categoriesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.Property_categoriesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>[]
+        }
+        upsert: {
+          args: Prisma.Property_categoriesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Property_categoriesPayload>
+        }
+        aggregate: {
+          args: Prisma.Property_categoriesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProperty_categories>
+        }
+        groupBy: {
+          args: Prisma.Property_categoriesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Property_categoriesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Property_categoriesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Property_categoriesCountAggregateOutputType> | number
         }
       }
     }
@@ -950,21 +1250,67 @@ export const PermissionsScalarFieldEnum = {
 export type PermissionsScalarFieldEnum = (typeof PermissionsScalarFieldEnum)[keyof typeof PermissionsScalarFieldEnum]
 
 
-export const UserPermissionsScalarFieldEnum = {
+export const User_permissionsScalarFieldEnum = {
   user_id: 'user_id',
   permissions_id: 'permissions_id',
   is_Allowed: 'is_Allowed'
 } as const
 
-export type UserPermissionsScalarFieldEnum = (typeof UserPermissionsScalarFieldEnum)[keyof typeof UserPermissionsScalarFieldEnum]
+export type User_permissionsScalarFieldEnum = (typeof User_permissionsScalarFieldEnum)[keyof typeof User_permissionsScalarFieldEnum]
 
 
-export const RolePermissionsScalarFieldEnum = {
+export const Role_permissionsScalarFieldEnum = {
   role_id: 'role_id',
   permissions_id: 'permissions_id'
 } as const
 
-export type RolePermissionsScalarFieldEnum = (typeof RolePermissionsScalarFieldEnum)[keyof typeof RolePermissionsScalarFieldEnum]
+export type Role_permissionsScalarFieldEnum = (typeof Role_permissionsScalarFieldEnum)[keyof typeof Role_permissionsScalarFieldEnum]
+
+
+export const LanguagesScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  native_title: 'native_title',
+  short_code: 'short_code',
+  is_rtl: 'is_rtl'
+} as const
+
+export type LanguagesScalarFieldEnum = (typeof LanguagesScalarFieldEnum)[keyof typeof LanguagesScalarFieldEnum]
+
+
+export const Pronuncation_categoiesScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type Pronuncation_categoiesScalarFieldEnum = (typeof Pronuncation_categoiesScalarFieldEnum)[keyof typeof Pronuncation_categoiesScalarFieldEnum]
+
+
+export const Part_of_speechScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  short_title: 'short_title',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type Part_of_speechScalarFieldEnum = (typeof Part_of_speechScalarFieldEnum)[keyof typeof Part_of_speechScalarFieldEnum]
+
+
+export const Property_categoriesScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  description: 'description',
+  is_mutually_exclusive: 'is_mutually_exclusive',
+  position: 'position'
+} as const
+
+export type Property_categoriesScalarFieldEnum = (typeof Property_categoriesScalarFieldEnum)[keyof typeof Property_categoriesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1228,8 +1574,12 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   userRoles?: Prisma.UserRolesOmit
   permissions?: Prisma.PermissionsOmit
-  userPermissions?: Prisma.UserPermissionsOmit
-  rolePermissions?: Prisma.RolePermissionsOmit
+  user_permissions?: Prisma.User_permissionsOmit
+  role_permissions?: Prisma.Role_permissionsOmit
+  languages?: Prisma.LanguagesOmit
+  pronuncation_categoies?: Prisma.Pronuncation_categoiesOmit
+  part_of_speech?: Prisma.Part_of_speechOmit
+  property_categories?: Prisma.Property_categoriesOmit
 }
 
 /* Types for Logging */

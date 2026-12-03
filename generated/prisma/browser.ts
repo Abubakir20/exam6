@@ -38,12 +38,32 @@ export type UserRoles = Prisma.UserRolesModel
  */
 export type Permissions = Prisma.PermissionsModel
 /**
- * Model UserPermissions
+ * Model User_permissions
  * 
  */
-export type UserPermissions = Prisma.UserPermissionsModel
+export type User_permissions = Prisma.User_permissionsModel
 /**
- * Model RolePermissions
+ * Model Role_permissions
  * 
  */
-export type RolePermissions = Prisma.RolePermissionsModel
+export type Role_permissions = Prisma.Role_permissionsModel
+/**
+ * Model Languages
+ * 
+ */
+export type Languages = Prisma.LanguagesModel
+/**
+ * Model Pronuncation_categoies
+ * 
+ */
+export type Pronuncation_categoies = Prisma.Pronuncation_categoiesModel
+/**
+ * Model Part_of_speech
+ * 
+ */
+export type Part_of_speech = Prisma.Part_of_speechModel
+/**
+ * Model Property_categories
+ * 
+ */
+export type Property_categories = Prisma.Property_categoriesModel

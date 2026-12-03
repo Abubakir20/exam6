@@ -55,8 +55,12 @@ export const ModelName = {
   User: 'User',
   UserRoles: 'UserRoles',
   Permissions: 'Permissions',
-  UserPermissions: 'UserPermissions',
-  RolePermissions: 'RolePermissions'
+  User_permissions: 'User_permissions',
+  Role_permissions: 'Role_permissions',
+  Languages: 'Languages',
+  Pronuncation_categoies: 'Pronuncation_categoies',
+  Part_of_speech: 'Part_of_speech',
+  Property_categories: 'Property_categories'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -120,21 +124,67 @@ export const PermissionsScalarFieldEnum = {
 export type PermissionsScalarFieldEnum = (typeof PermissionsScalarFieldEnum)[keyof typeof PermissionsScalarFieldEnum]
 
 
-export const UserPermissionsScalarFieldEnum = {
+export const User_permissionsScalarFieldEnum = {
   user_id: 'user_id',
   permissions_id: 'permissions_id',
   is_Allowed: 'is_Allowed'
 } as const
 
-export type UserPermissionsScalarFieldEnum = (typeof UserPermissionsScalarFieldEnum)[keyof typeof UserPermissionsScalarFieldEnum]
+export type User_permissionsScalarFieldEnum = (typeof User_permissionsScalarFieldEnum)[keyof typeof User_permissionsScalarFieldEnum]
 
 
-export const RolePermissionsScalarFieldEnum = {
+export const Role_permissionsScalarFieldEnum = {
   role_id: 'role_id',
   permissions_id: 'permissions_id'
 } as const
 
-export type RolePermissionsScalarFieldEnum = (typeof RolePermissionsScalarFieldEnum)[keyof typeof RolePermissionsScalarFieldEnum]
+export type Role_permissionsScalarFieldEnum = (typeof Role_permissionsScalarFieldEnum)[keyof typeof Role_permissionsScalarFieldEnum]
+
+
+export const LanguagesScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  native_title: 'native_title',
+  short_code: 'short_code',
+  is_rtl: 'is_rtl'
+} as const
+
+export type LanguagesScalarFieldEnum = (typeof LanguagesScalarFieldEnum)[keyof typeof LanguagesScalarFieldEnum]
+
+
+export const Pronuncation_categoiesScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type Pronuncation_categoiesScalarFieldEnum = (typeof Pronuncation_categoiesScalarFieldEnum)[keyof typeof Pronuncation_categoiesScalarFieldEnum]
+
+
+export const Part_of_speechScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  short_title: 'short_title',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type Part_of_speechScalarFieldEnum = (typeof Part_of_speechScalarFieldEnum)[keyof typeof Part_of_speechScalarFieldEnum]
+
+
+export const Property_categoriesScalarFieldEnum = {
+  id: 'id',
+  language_id: 'language_id',
+  title: 'title',
+  description: 'description',
+  is_mutually_exclusive: 'is_mutually_exclusive',
+  position: 'position'
+} as const
+
+export type Property_categoriesScalarFieldEnum = (typeof Property_categoriesScalarFieldEnum)[keyof typeof Property_categoriesScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -39,7 +39,7 @@ export class PrismaService
       await this.roles.create({
         data: {
           title: 'SUPERADMIN',
-          description: "it is SuperAdminn's role!"
+          description: "it is SuperAdminn's role!",
         },
       });
       console.log("Super admin's role created");
@@ -58,16 +58,17 @@ export class PrismaService
     });
     console.log("Super admin's user created");
 
-    const superAdminRole = await this.roles.findFirst({ where: {title: 'SUPERADMIN'}});
+    const superAdminRole = await this.roles.findFirst({
+      where: { title: 'SUPERADMIN' },
+    });
     await this.userRoles.create({
       data: {
         user_id: superAdminUser.id,
-        role_id: superAdminRole?.id!
-      }
+        role_id: superAdminRole?.id!,
+      },
     });
-    console.log('SuperAdmin created')
+    console.log('SuperAdmin created');
   }
-
 
   async onModuleDestroy(): Promise<void> {
     await this.$disconnect();

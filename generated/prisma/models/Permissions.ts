@@ -208,8 +208,8 @@ export type PermissionsWhereInput = {
   resource?: Prisma.StringFilter<"Permissions"> | string
   action?: Prisma.StringFilter<"Permissions"> | string
   description?: Prisma.StringNullableFilter<"Permissions"> | string | null
-  userPermissions?: Prisma.UserPermissionsListRelationFilter
-  rolePermissions?: Prisma.RolePermissionsListRelationFilter
+  userPermissions?: Prisma.User_permissionsListRelationFilter
+  rolePermissions?: Prisma.Role_permissionsListRelationFilter
 }
 
 export type PermissionsOrderByWithRelationInput = {
@@ -217,8 +217,8 @@ export type PermissionsOrderByWithRelationInput = {
   resource?: Prisma.SortOrder
   action?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  userPermissions?: Prisma.UserPermissionsOrderByRelationAggregateInput
-  rolePermissions?: Prisma.RolePermissionsOrderByRelationAggregateInput
+  userPermissions?: Prisma.User_permissionsOrderByRelationAggregateInput
+  rolePermissions?: Prisma.Role_permissionsOrderByRelationAggregateInput
 }
 
 export type PermissionsWhereUniqueInput = Prisma.AtLeast<{
@@ -229,8 +229,8 @@ export type PermissionsWhereUniqueInput = Prisma.AtLeast<{
   resource?: Prisma.StringFilter<"Permissions"> | string
   action?: Prisma.StringFilter<"Permissions"> | string
   description?: Prisma.StringNullableFilter<"Permissions"> | string | null
-  userPermissions?: Prisma.UserPermissionsListRelationFilter
-  rolePermissions?: Prisma.RolePermissionsListRelationFilter
+  userPermissions?: Prisma.User_permissionsListRelationFilter
+  rolePermissions?: Prisma.Role_permissionsListRelationFilter
 }, "id">
 
 export type PermissionsOrderByWithAggregationInput = {
@@ -259,8 +259,8 @@ export type PermissionsCreateInput = {
   resource: string
   action: string
   description?: string | null
-  userPermissions?: Prisma.UserPermissionsCreateNestedManyWithoutPermissonsInput
-  rolePermissions?: Prisma.RolePermissionsCreateNestedManyWithoutPermissionsInput
+  userPermissions?: Prisma.User_permissionsCreateNestedManyWithoutPermissonsInput
+  rolePermissions?: Prisma.Role_permissionsCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionsUncheckedCreateInput = {
@@ -268,16 +268,16 @@ export type PermissionsUncheckedCreateInput = {
   resource: string
   action: string
   description?: string | null
-  userPermissions?: Prisma.UserPermissionsUncheckedCreateNestedManyWithoutPermissonsInput
-  rolePermissions?: Prisma.RolePermissionsUncheckedCreateNestedManyWithoutPermissionsInput
+  userPermissions?: Prisma.User_permissionsUncheckedCreateNestedManyWithoutPermissonsInput
+  rolePermissions?: Prisma.Role_permissionsUncheckedCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionsUpdateInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userPermissions?: Prisma.UserPermissionsUpdateManyWithoutPermissonsNestedInput
-  rolePermissions?: Prisma.RolePermissionsUpdateManyWithoutPermissionsNestedInput
+  userPermissions?: Prisma.User_permissionsUpdateManyWithoutPermissonsNestedInput
+  rolePermissions?: Prisma.Role_permissionsUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionsUncheckedUpdateInput = {
@@ -285,8 +285,8 @@ export type PermissionsUncheckedUpdateInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userPermissions?: Prisma.UserPermissionsUncheckedUpdateManyWithoutPermissonsNestedInput
-  rolePermissions?: Prisma.RolePermissionsUncheckedUpdateManyWithoutPermissionsNestedInput
+  userPermissions?: Prisma.User_permissionsUncheckedUpdateManyWithoutPermissonsNestedInput
+  rolePermissions?: Prisma.Role_permissionsUncheckedUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionsCreateManyInput = {
@@ -375,7 +375,7 @@ export type PermissionsCreateWithoutUserPermissionsInput = {
   resource: string
   action: string
   description?: string | null
-  rolePermissions?: Prisma.RolePermissionsCreateNestedManyWithoutPermissionsInput
+  rolePermissions?: Prisma.Role_permissionsCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionsUncheckedCreateWithoutUserPermissionsInput = {
@@ -383,7 +383,7 @@ export type PermissionsUncheckedCreateWithoutUserPermissionsInput = {
   resource: string
   action: string
   description?: string | null
-  rolePermissions?: Prisma.RolePermissionsUncheckedCreateNestedManyWithoutPermissionsInput
+  rolePermissions?: Prisma.Role_permissionsUncheckedCreateNestedManyWithoutPermissionsInput
 }
 
 export type PermissionsCreateOrConnectWithoutUserPermissionsInput = {
@@ -406,7 +406,7 @@ export type PermissionsUpdateWithoutUserPermissionsInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rolePermissions?: Prisma.RolePermissionsUpdateManyWithoutPermissionsNestedInput
+  rolePermissions?: Prisma.Role_permissionsUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionsUncheckedUpdateWithoutUserPermissionsInput = {
@@ -414,14 +414,14 @@ export type PermissionsUncheckedUpdateWithoutUserPermissionsInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rolePermissions?: Prisma.RolePermissionsUncheckedUpdateManyWithoutPermissionsNestedInput
+  rolePermissions?: Prisma.Role_permissionsUncheckedUpdateManyWithoutPermissionsNestedInput
 }
 
 export type PermissionsCreateWithoutRolePermissionsInput = {
   resource: string
   action: string
   description?: string | null
-  userPermissions?: Prisma.UserPermissionsCreateNestedManyWithoutPermissonsInput
+  userPermissions?: Prisma.User_permissionsCreateNestedManyWithoutPermissonsInput
 }
 
 export type PermissionsUncheckedCreateWithoutRolePermissionsInput = {
@@ -429,7 +429,7 @@ export type PermissionsUncheckedCreateWithoutRolePermissionsInput = {
   resource: string
   action: string
   description?: string | null
-  userPermissions?: Prisma.UserPermissionsUncheckedCreateNestedManyWithoutPermissonsInput
+  userPermissions?: Prisma.User_permissionsUncheckedCreateNestedManyWithoutPermissonsInput
 }
 
 export type PermissionsCreateOrConnectWithoutRolePermissionsInput = {
@@ -452,7 +452,7 @@ export type PermissionsUpdateWithoutRolePermissionsInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userPermissions?: Prisma.UserPermissionsUpdateManyWithoutPermissonsNestedInput
+  userPermissions?: Prisma.User_permissionsUpdateManyWithoutPermissonsNestedInput
 }
 
 export type PermissionsUncheckedUpdateWithoutRolePermissionsInput = {
@@ -460,7 +460,7 @@ export type PermissionsUncheckedUpdateWithoutRolePermissionsInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userPermissions?: Prisma.UserPermissionsUncheckedUpdateManyWithoutPermissonsNestedInput
+  userPermissions?: Prisma.User_permissionsUncheckedUpdateManyWithoutPermissonsNestedInput
 }
 
 
@@ -492,14 +492,14 @@ export type PermissionsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.
  * PermissionsCountOutputType without action
  */
 export type PermissionsCountOutputTypeCountUserPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserPermissionsWhereInput
+  where?: Prisma.User_permissionsWhereInput
 }
 
 /**
  * PermissionsCountOutputType without action
  */
 export type PermissionsCountOutputTypeCountRolePermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RolePermissionsWhereInput
+  where?: Prisma.Role_permissionsWhereInput
 }
 
 
@@ -546,8 +546,8 @@ export type PermissionsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $PermissionsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Permissions"
   objects: {
-    userPermissions: Prisma.$UserPermissionsPayload<ExtArgs>[]
-    rolePermissions: Prisma.$RolePermissionsPayload<ExtArgs>[]
+    userPermissions: Prisma.$User_permissionsPayload<ExtArgs>[]
+    rolePermissions: Prisma.$Role_permissionsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -948,8 +948,8 @@ readonly fields: PermissionsFieldRefs;
  */
 export interface Prisma__PermissionsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  userPermissions<T extends Prisma.Permissions$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permissions$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  rolePermissions<T extends Prisma.Permissions$rolePermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permissions$rolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePermissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userPermissions<T extends Prisma.Permissions$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permissions$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$User_permissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rolePermissions<T extends Prisma.Permissions$rolePermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permissions$rolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Role_permissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1380,23 +1380,23 @@ export type PermissionsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
  */
 export type Permissions$userPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the UserPermissions
+   * Select specific fields to fetch from the User_permissions
    */
-  select?: Prisma.UserPermissionsSelect<ExtArgs> | null
+  select?: Prisma.User_permissionsSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the UserPermissions
+   * Omit specific fields from the User_permissions
    */
-  omit?: Prisma.UserPermissionsOmit<ExtArgs> | null
+  omit?: Prisma.User_permissionsOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserPermissionsInclude<ExtArgs> | null
-  where?: Prisma.UserPermissionsWhereInput
-  orderBy?: Prisma.UserPermissionsOrderByWithRelationInput | Prisma.UserPermissionsOrderByWithRelationInput[]
-  cursor?: Prisma.UserPermissionsWhereUniqueInput
+  include?: Prisma.User_permissionsInclude<ExtArgs> | null
+  where?: Prisma.User_permissionsWhereInput
+  orderBy?: Prisma.User_permissionsOrderByWithRelationInput | Prisma.User_permissionsOrderByWithRelationInput[]
+  cursor?: Prisma.User_permissionsWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.UserPermissionsScalarFieldEnum | Prisma.UserPermissionsScalarFieldEnum[]
+  distinct?: Prisma.User_permissionsScalarFieldEnum | Prisma.User_permissionsScalarFieldEnum[]
 }
 
 /**
@@ -1404,23 +1404,23 @@ export type Permissions$userPermissionsArgs<ExtArgs extends runtime.Types.Extens
  */
 export type Permissions$rolePermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the RolePermissions
+   * Select specific fields to fetch from the Role_permissions
    */
-  select?: Prisma.RolePermissionsSelect<ExtArgs> | null
+  select?: Prisma.Role_permissionsSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the RolePermissions
+   * Omit specific fields from the Role_permissions
    */
-  omit?: Prisma.RolePermissionsOmit<ExtArgs> | null
+  omit?: Prisma.Role_permissionsOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.RolePermissionsInclude<ExtArgs> | null
-  where?: Prisma.RolePermissionsWhereInput
-  orderBy?: Prisma.RolePermissionsOrderByWithRelationInput | Prisma.RolePermissionsOrderByWithRelationInput[]
-  cursor?: Prisma.RolePermissionsWhereUniqueInput
+  include?: Prisma.Role_permissionsInclude<ExtArgs> | null
+  where?: Prisma.Role_permissionsWhereInput
+  orderBy?: Prisma.Role_permissionsOrderByWithRelationInput | Prisma.Role_permissionsOrderByWithRelationInput[]
+  cursor?: Prisma.Role_permissionsWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.RolePermissionsScalarFieldEnum | Prisma.RolePermissionsScalarFieldEnum[]
+  distinct?: Prisma.Role_permissionsScalarFieldEnum | Prisma.Role_permissionsScalarFieldEnum[]
 }
 
 /**
