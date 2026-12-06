@@ -223,6 +223,7 @@ export type PermissionsOrderByWithRelationInput = {
 
 export type PermissionsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  resource_action?: Prisma.PermissionsResourceActionCompoundUniqueInput
   AND?: Prisma.PermissionsWhereInput | Prisma.PermissionsWhereInput[]
   OR?: Prisma.PermissionsWhereInput[]
   NOT?: Prisma.PermissionsWhereInput | Prisma.PermissionsWhereInput[]
@@ -231,7 +232,7 @@ export type PermissionsWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Permissions"> | string | null
   userPermissions?: Prisma.User_permissionsListRelationFilter
   rolePermissions?: Prisma.Role_permissionsListRelationFilter
-}, "id">
+}, "id" | "resource_action">
 
 export type PermissionsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -307,6 +308,11 @@ export type PermissionsUncheckedUpdateManyInput = {
   resource?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PermissionsResourceActionCompoundUniqueInput = {
+  resource: string
+  action: string
 }
 
 export type PermissionsCountOrderByAggregateInput = {

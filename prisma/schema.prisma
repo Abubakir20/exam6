@@ -54,6 +54,8 @@ model Permissions {
   description     String?
   userPermissions User_permissions[]
   rolePermissions Role_permissions[]
+
+  @@unique([resource, action])
 }
 
 model User_permissions {

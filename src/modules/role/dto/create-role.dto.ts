@@ -11,6 +11,11 @@ export class CreateRoleDto {
     @IsNotEmpty()
     title!: string;
 
+    @ApiProperty({
+        type: String,
+        example: "Student's role",
+        description: "Student's role "
+    })
     @IsString()
     @IsOptional()
     description!: string;

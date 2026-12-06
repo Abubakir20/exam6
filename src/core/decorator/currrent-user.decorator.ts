@@ -7,10 +7,10 @@ import {
 export const UserId = createParamDecorator(
   (key: string | undefined, ctx: ExecutionContext) => {
     const req = ctx.switchToHttp().getRequest();
-    const userId = req.user?.sub;
+    const userId = req.user?.id;
     if (!userId) {
-      throw new UnauthorizedException('Foydalanuvchi topilmadi');
+      throw new UnauthorizedException('User not found');
     }
-    return String(userId);
+    return Number(userId);
   },
 );
