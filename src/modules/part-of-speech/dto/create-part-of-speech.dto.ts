@@ -32,7 +32,7 @@ export class CreatePartOfSpeechDto {
   @ApiProperty({
     type: String,
     example: 'n.',
-    description: 'short title of part of speech',
+    description: 'short title of part of speach',
   })
   @MaxLength(16)
   @IsString()

@@ -74,4 +74,10 @@ export const permissions = [
   { resource: 'pronunciation-category', action: 'get' },
   { resource: 'pronunciation-category', action: 'update' },
   { resource: 'pronunciation-category', action: 'delete' },
+
+  { resource: 'pronunciation', action: 'create' },
+  { resource: 'pronunciation', action: 'get-all' },
+  { resource: 'pronunciation', action: 'get' },
+  { resource: 'pronunciation', action: 'update' },
+  { resource: 'pronunciation', action: 'delete' },
 ];

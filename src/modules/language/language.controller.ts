@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
 import { ApiBearerAuth } from "@nestjs/swagger";
 import { LanguageService } from "./language.service";
 import { CreateLanguageDto } from "./dto/create-language.dto";

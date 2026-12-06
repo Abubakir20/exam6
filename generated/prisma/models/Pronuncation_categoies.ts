@@ -225,6 +225,7 @@ export type Pronuncation_categoiesWhereInput = {
   description?: Prisma.StringFilter<"Pronuncation_categoies"> | string
   position?: Prisma.IntFilter<"Pronuncation_categoies"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  pronunciations?: Prisma.PronunciationsListRelationFilter
 }
 
 export type Pronuncation_categoiesOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type Pronuncation_categoiesOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   position?: Prisma.SortOrder
   languages?: Prisma.LanguagesOrderByWithRelationInput
+  pronunciations?: Prisma.PronunciationsOrderByRelationAggregateInput
 }
 
 export type Pronuncation_categoiesWhereUniqueInput = Prisma.AtLeast<{
@@ -246,6 +248,7 @@ export type Pronuncation_categoiesWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Pronuncation_categoies"> | string
   position?: Prisma.IntFilter<"Pronuncation_categoies"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  pronunciations?: Prisma.PronunciationsListRelationFilter
 }, "id">
 
 export type Pronuncation_categoiesOrderByWithAggregationInput = {
@@ -277,6 +280,7 @@ export type Pronuncation_categoiesCreateInput = {
   description: string
   position?: number
   languages: Prisma.LanguagesCreateNestedOneWithoutPronuncation_categoiesInput
+  pronunciations?: Prisma.PronunciationsCreateNestedManyWithoutCategoryInput
 }
 
 export type Pronuncation_categoiesUncheckedCreateInput = {
@@ -285,6 +289,7 @@ export type Pronuncation_categoiesUncheckedCreateInput = {
   title: string
   description: string
   position?: number
+  pronunciations?: Prisma.PronunciationsUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type Pronuncation_categoiesUpdateInput = {
@@ -292,6 +297,7 @@ export type Pronuncation_categoiesUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   languages?: Prisma.LanguagesUpdateOneRequiredWithoutPronuncation_categoiesNestedInput
+  pronunciations?: Prisma.PronunciationsUpdateManyWithoutCategoryNestedInput
 }
 
 export type Pronuncation_categoiesUncheckedUpdateInput = {
@@ -300,6 +306,7 @@ export type Pronuncation_categoiesUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  pronunciations?: Prisma.PronunciationsUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type Pronuncation_categoiesCreateManyInput = {
@@ -370,6 +377,11 @@ export type Pronuncation_categoiesSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type Pronuncation_categoiesScalarRelationFilter = {
+  is?: Prisma.Pronuncation_categoiesWhereInput
+  isNot?: Prisma.Pronuncation_categoiesWhereInput
+}
+
 export type Pronuncation_categoiesCreateNestedManyWithoutLanguagesInput = {
   create?: Prisma.XOR<Prisma.Pronuncation_categoiesCreateWithoutLanguagesInput, Prisma.Pronuncation_categoiesUncheckedCreateWithoutLanguagesInput> | Prisma.Pronuncation_categoiesCreateWithoutLanguagesInput[] | Prisma.Pronuncation_categoiesUncheckedCreateWithoutLanguagesInput[]
   connectOrCreate?: Prisma.Pronuncation_categoiesCreateOrConnectWithoutLanguagesInput | Prisma.Pronuncation_categoiesCreateOrConnectWithoutLanguagesInput[]
@@ -412,10 +424,25 @@ export type Pronuncation_categoiesUncheckedUpdateManyWithoutLanguagesNestedInput
   deleteMany?: Prisma.Pronuncation_categoiesScalarWhereInput | Prisma.Pronuncation_categoiesScalarWhereInput[]
 }
 
+export type Pronuncation_categoiesCreateNestedOneWithoutPronunciationsInput = {
+  create?: Prisma.XOR<Prisma.Pronuncation_categoiesCreateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedCreateWithoutPronunciationsInput>
+  connectOrCreate?: Prisma.Pronuncation_categoiesCreateOrConnectWithoutPronunciationsInput
+  connect?: Prisma.Pronuncation_categoiesWhereUniqueInput
+}
+
+export type Pronuncation_categoiesUpdateOneRequiredWithoutPronunciationsNestedInput = {
+  create?: Prisma.XOR<Prisma.Pronuncation_categoiesCreateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedCreateWithoutPronunciationsInput>
+  connectOrCreate?: Prisma.Pronuncation_categoiesCreateOrConnectWithoutPronunciationsInput
+  upsert?: Prisma.Pronuncation_categoiesUpsertWithoutPronunciationsInput
+  connect?: Prisma.Pronuncation_categoiesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.Pronuncation_categoiesUpdateToOneWithWhereWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUpdateWithoutPronunciationsInput>, Prisma.Pronuncation_categoiesUncheckedUpdateWithoutPronunciationsInput>
+}
+
 export type Pronuncation_categoiesCreateWithoutLanguagesInput = {
   title: string
   description: string
   position?: number
+  pronunciations?: Prisma.PronunciationsCreateNestedManyWithoutCategoryInput
 }
 
 export type Pronuncation_categoiesUncheckedCreateWithoutLanguagesInput = {
@@ -423,6 +450,7 @@ export type Pronuncation_categoiesUncheckedCreateWithoutLanguagesInput = {
   title: string
   description: string
   position?: number
+  pronunciations?: Prisma.PronunciationsUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type Pronuncation_categoiesCreateOrConnectWithoutLanguagesInput = {
@@ -462,6 +490,52 @@ export type Pronuncation_categoiesScalarWhereInput = {
   position?: Prisma.IntFilter<"Pronuncation_categoies"> | number
 }
 
+export type Pronuncation_categoiesCreateWithoutPronunciationsInput = {
+  title: string
+  description: string
+  position?: number
+  languages: Prisma.LanguagesCreateNestedOneWithoutPronuncation_categoiesInput
+}
+
+export type Pronuncation_categoiesUncheckedCreateWithoutPronunciationsInput = {
+  id?: number
+  language_id: number
+  title: string
+  description: string
+  position?: number
+}
+
+export type Pronuncation_categoiesCreateOrConnectWithoutPronunciationsInput = {
+  where: Prisma.Pronuncation_categoiesWhereUniqueInput
+  create: Prisma.XOR<Prisma.Pronuncation_categoiesCreateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedCreateWithoutPronunciationsInput>
+}
+
+export type Pronuncation_categoiesUpsertWithoutPronunciationsInput = {
+  update: Prisma.XOR<Prisma.Pronuncation_categoiesUpdateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedUpdateWithoutPronunciationsInput>
+  create: Prisma.XOR<Prisma.Pronuncation_categoiesCreateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedCreateWithoutPronunciationsInput>
+  where?: Prisma.Pronuncation_categoiesWhereInput
+}
+
+export type Pronuncation_categoiesUpdateToOneWithWhereWithoutPronunciationsInput = {
+  where?: Prisma.Pronuncation_categoiesWhereInput
+  data: Prisma.XOR<Prisma.Pronuncation_categoiesUpdateWithoutPronunciationsInput, Prisma.Pronuncation_categoiesUncheckedUpdateWithoutPronunciationsInput>
+}
+
+export type Pronuncation_categoiesUpdateWithoutPronunciationsInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  languages?: Prisma.LanguagesUpdateOneRequiredWithoutPronuncation_categoiesNestedInput
+}
+
+export type Pronuncation_categoiesUncheckedUpdateWithoutPronunciationsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  language_id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type Pronuncation_categoiesCreateManyLanguagesInput = {
   id?: number
   title: string
@@ -473,6 +547,7 @@ export type Pronuncation_categoiesUpdateWithoutLanguagesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  pronunciations?: Prisma.PronunciationsUpdateManyWithoutCategoryNestedInput
 }
 
 export type Pronuncation_categoiesUncheckedUpdateWithoutLanguagesInput = {
@@ -480,6 +555,7 @@ export type Pronuncation_categoiesUncheckedUpdateWithoutLanguagesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  pronunciations?: Prisma.PronunciationsUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type Pronuncation_categoiesUncheckedUpdateManyWithoutLanguagesInput = {
@@ -490,6 +566,35 @@ export type Pronuncation_categoiesUncheckedUpdateManyWithoutLanguagesInput = {
 }
 
 
+/**
+ * Count Type Pronuncation_categoiesCountOutputType
+ */
+
+export type Pronuncation_categoiesCountOutputType = {
+  pronunciations: number
+}
+
+export type Pronuncation_categoiesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pronunciations?: boolean | Pronuncation_categoiesCountOutputTypeCountPronunciationsArgs
+}
+
+/**
+ * Pronuncation_categoiesCountOutputType without action
+ */
+export type Pronuncation_categoiesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pronuncation_categoiesCountOutputType
+   */
+  select?: Prisma.Pronuncation_categoiesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Pronuncation_categoiesCountOutputType without action
+ */
+export type Pronuncation_categoiesCountOutputTypeCountPronunciationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PronunciationsWhereInput
+}
+
 
 export type Pronuncation_categoiesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -498,6 +603,8 @@ export type Pronuncation_categoiesSelect<ExtArgs extends runtime.Types.Extension
   description?: boolean
   position?: boolean
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  pronunciations?: boolean | Prisma.Pronuncation_categoies$pronunciationsArgs<ExtArgs>
+  _count?: boolean | Prisma.Pronuncation_categoiesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pronuncation_categoies"]>
 
 export type Pronuncation_categoiesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -529,6 +636,8 @@ export type Pronuncation_categoiesSelectScalar = {
 export type Pronuncation_categoiesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language_id" | "title" | "description" | "position", ExtArgs["result"]["pronuncation_categoies"]>
 export type Pronuncation_categoiesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  pronunciations?: boolean | Prisma.Pronuncation_categoies$pronunciationsArgs<ExtArgs>
+  _count?: boolean | Prisma.Pronuncation_categoiesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type Pronuncation_categoiesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
@@ -541,6 +650,7 @@ export type $Pronuncation_categoiesPayload<ExtArgs extends runtime.Types.Extensi
   name: "Pronuncation_categoies"
   objects: {
     languages: Prisma.$LanguagesPayload<ExtArgs>
+    pronunciations: Prisma.$PronunciationsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -943,6 +1053,7 @@ readonly fields: Pronuncation_categoiesFieldRefs;
 export interface Prisma__Pronuncation_categoiesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   languages<T extends Prisma.LanguagesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LanguagesDefaultArgs<ExtArgs>>): Prisma.Prisma__LanguagesClient<runtime.Types.Result.GetResult<Prisma.$LanguagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  pronunciations<T extends Prisma.Pronuncation_categoies$pronunciationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pronuncation_categoies$pronunciationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PronunciationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1375,6 +1486,30 @@ export type Pronuncation_categoiesDeleteManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many Pronuncation_categoies to delete.
    */
   limit?: number
+}
+
+/**
+ * Pronuncation_categoies.pronunciations
+ */
+export type Pronuncation_categoies$pronunciationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pronunciations
+   */
+  select?: Prisma.PronunciationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Pronunciations
+   */
+  omit?: Prisma.PronunciationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PronunciationsInclude<ExtArgs> | null
+  where?: Prisma.PronunciationsWhereInput
+  orderBy?: Prisma.PronunciationsOrderByWithRelationInput | Prisma.PronunciationsOrderByWithRelationInput[]
+  cursor?: Prisma.PronunciationsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PronunciationsScalarFieldEnum | Prisma.PronunciationsScalarFieldEnum[]
 }
 
 /**

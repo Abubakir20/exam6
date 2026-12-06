@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -76,6 +77,17 @@ export class PronunciationCategoryService {
       if (!language) {
         throw new NotFoundException('Language not found');
       }
+
+      if (language_id !== category.language_id) {
+        const pronunciations = await this.db.pronunciations.count({
+          where: { category_id: id },
+        });
+        if (pronunciations) {
+          throw new BadRequestException(
+            'Language cannot be changed while category has pronunciations',
+          );
+        }
+      }
     }
 
     if (title || language_id) {
@@ -104,6 +116,13 @@ export class PronunciationCategoryService {
   async delete(id: number) {
     await this.getById(id);
     await this.getById(id);
+
+    const pronunciations = await this.db.pronunciations.count({
+      where: { category_id: id },
+    });
+    if (pronunciations) {
+      throw new BadRequestException('Pronunciation category is being used');
+    }
 
     await this.db.pronuncation_categoies.delete({ where: { id } });
 

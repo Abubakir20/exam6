@@ -52,7 +52,7 @@ export class CreateDictionaryDto {
   @ApiProperty({
     type: Boolean,
     example: true,
-    description: 'is dictionary active',
+    description: 'is dictionary active or not',
   })
   @IsBoolean()
   @IsOptional()

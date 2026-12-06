@@ -64,7 +64,7 @@ export class WordService {
       include: { dictionary: true, partOfSpeech: true },
     });
     if (!word) {
-      throw new NotFoundException('Word not found');
+      throw new NotFoundException('Word not fount');
     }
     return successRes(word);
   }
@@ -130,12 +130,12 @@ export class WordService {
   async delete(id: number) {
     const word = await this.db.words.findUnique({
       where: { id },
-      include: { _count: { select: { meanings: true } } },
+      include: { _count: { select: { meanings: true, pronunciations: true } } },
     });
     if (!word) {
       throw new NotFoundException('Word not found');
     }
-    if (word._count.meanings) {
+    if (word._count.meanings || word._count.pronunciations) {
       throw new BadRequestException('Word is being used');
     }
 

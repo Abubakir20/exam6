@@ -22,7 +22,7 @@ export class MeaningService {
       throw new BadRequestException('Meaning value should not be empty');
     }
 
-    await this.checkWord(word_id);
+    const wordData = await this.checkWord(word_id);
     await this.checkExists(word_id, normalized_value);
 
     return successRes(

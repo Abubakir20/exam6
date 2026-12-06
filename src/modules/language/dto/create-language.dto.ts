@@ -41,7 +41,7 @@ export class CreateLanguageDto {
   @ApiProperty({
     type: Boolean,
     example: false,
-    description: 'is language written right to left',
+    description: 'is language writen right to left',
   })
   @IsBoolean()
   @IsOptional()

@@ -125,6 +125,6 @@ export class PartOfSpeechService {
 
     await this.db.part_of_speech.delete({ where: { id } });
 
-    return successRes({ message: 'Part of speech deleted successfully' }, 204);
+    return successRes({ message: 'Part of speech deleted successfuly' }, 204);
   }
 }

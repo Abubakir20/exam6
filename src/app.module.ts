@@ -15,6 +15,7 @@ import { WordModule } from './modules/word/word.module';
 import { MeaningModule } from './modules/meaning/meaning.module';
 import { ExampleModule } from './modules/example/example.module';
 import { PronunciationCategoryModule } from './modules/pronunciation-category/pronunciation-category.module';
+import { PronunciationModule } from './modules/pronunciation/pronunciation.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -35,6 +36,7 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     MeaningModule,
     ExampleModule,
     PronunciationCategoryModule,
+    PronunciationModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

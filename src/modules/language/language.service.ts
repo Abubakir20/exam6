@@ -106,7 +106,7 @@ export class LanguageService {
         where: { title, id: { not: id } },
       });
       if (exist) {
-        throw new ConflictException('Language with this title already exists');
+        throw new ConflictException('Language with this title already exist');
       }
     }
 

@@ -42,7 +42,7 @@ export class CreatePropertyCategoryDto {
   @ApiProperty({
     type: Boolean,
     example: true,
-    description: 'only one property of this category can be selected',
+    description: 'only one property of this category can be choosen',
   })
   @IsBoolean()
   @IsOptional()

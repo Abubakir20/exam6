@@ -44,7 +44,7 @@ export class CreateUserDto {
   @ApiProperty({
     type: String,
     example: '+998901234567',
-    description: 'phone number',
+    description: 'phone numer',
   })
   @IsPhoneNumber('UZ')
   @IsNotEmpty()

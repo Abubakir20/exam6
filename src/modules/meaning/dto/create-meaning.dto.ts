@@ -43,7 +43,7 @@ export class CreateMeaningDto {
   @ApiProperty({
     type: String,
     example: 'mostly used in daily speech',
-    description: 'notes about meaning',
+    description: 'notes abaout meaning',
   })
   @IsString()
   @IsOptional()

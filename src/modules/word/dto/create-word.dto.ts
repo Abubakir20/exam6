@@ -15,7 +15,7 @@ export class CreateWordDto {
   @ApiProperty({
     type: Number,
     example: 1,
-    description: "part of speech's id",
+    description: "part of speach's id",
   })
   @Min(1)
   @IsInt()

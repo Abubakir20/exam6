@@ -114,3 +114,8 @@ export type Meanings = Prisma.MeaningsModel
  * 
  */
 export type Examples = Prisma.ExamplesModel
+/**
+ * Model Pronunciations
+ * 
+ */
+export type Pronunciations = Prisma.PronunciationsModel

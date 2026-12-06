@@ -411,7 +411,8 @@ export const ModelName = {
   Dictionaries: 'Dictionaries',
   Words: 'Words',
   Meanings: 'Meanings',
-  Examples: 'Examples'
+  Examples: 'Examples',
+  Pronunciations: 'Pronunciations'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings" | "examples"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings" | "examples" | "pronunciations"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Pronunciations: {
+      payload: Prisma.$PronunciationsPayload<ExtArgs>
+      fields: Prisma.PronunciationsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PronunciationsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PronunciationsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        findFirst: {
+          args: Prisma.PronunciationsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PronunciationsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        findMany: {
+          args: Prisma.PronunciationsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>[]
+        }
+        create: {
+          args: Prisma.PronunciationsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        createMany: {
+          args: Prisma.PronunciationsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PronunciationsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>[]
+        }
+        delete: {
+          args: Prisma.PronunciationsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        update: {
+          args: Prisma.PronunciationsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        deleteMany: {
+          args: Prisma.PronunciationsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PronunciationsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PronunciationsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>[]
+        }
+        upsert: {
+          args: Prisma.PronunciationsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PronunciationsPayload>
+        }
+        aggregate: {
+          args: Prisma.PronunciationsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePronunciations>
+        }
+        groupBy: {
+          args: Prisma.PronunciationsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PronunciationsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PronunciationsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PronunciationsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1745,6 +1820,17 @@ export const ExamplesScalarFieldEnum = {
 } as const
 
 export type ExamplesScalarFieldEnum = (typeof ExamplesScalarFieldEnum)[keyof typeof ExamplesScalarFieldEnum]
+
+
+export const PronunciationsScalarFieldEnum = {
+  id: 'id',
+  word_id: 'word_id',
+  category_id: 'category_id',
+  value: 'value',
+  audio: 'audio'
+} as const
+
+export type PronunciationsScalarFieldEnum = (typeof PronunciationsScalarFieldEnum)[keyof typeof PronunciationsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2033,6 +2119,7 @@ export type GlobalOmitConfig = {
   words?: Prisma.WordsOmit
   meanings?: Prisma.MeaningsOmit
   examples?: Prisma.ExamplesOmit
+  pronunciations?: Prisma.PronunciationsOmit
 }
 
 /* Types for Logging */

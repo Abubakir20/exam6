@@ -78,6 +78,7 @@ export class DictionaryService {
       throw new NotFoundException('Dictionary not found');
     }
 
+    const oldTitle = dictionary.title;
     const sourceId = source_language_id ?? dictionary.source_language_id;
     const targetId = target_language_id ?? dictionary.target_language_id;
 
@@ -132,7 +133,7 @@ export class DictionaryService {
   private async checkLanguages(sourceId: number, targetId: number) {
     if (sourceId === targetId) {
       throw new BadRequestException(
-        'Source and target languages must be different',
+        'Source and target language must be different',
       );
     }
 

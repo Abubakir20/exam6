@@ -65,7 +65,8 @@ export const ModelName = {
   Dictionaries: 'Dictionaries',
   Words: 'Words',
   Meanings: 'Meanings',
-  Examples: 'Examples'
+  Examples: 'Examples',
+  Pronunciations: 'Pronunciations'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -249,6 +250,17 @@ export const ExamplesScalarFieldEnum = {
 } as const
 
 export type ExamplesScalarFieldEnum = (typeof ExamplesScalarFieldEnum)[keyof typeof ExamplesScalarFieldEnum]
+
+
+export const PronunciationsScalarFieldEnum = {
+  id: 'id',
+  word_id: 'word_id',
+  category_id: 'category_id',
+  value: 'value',
+  audio: 'audio'
+} as const
+
+export type PronunciationsScalarFieldEnum = (typeof PronunciationsScalarFieldEnum)[keyof typeof PronunciationsScalarFieldEnum]
 
 
 export const SortOrder = {

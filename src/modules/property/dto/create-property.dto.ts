@@ -22,7 +22,7 @@ export class CreatePropertyDto {
   @ApiProperty({
     type: String,
     example: 'plural',
-    description: 'value of property',
+    description: 'value of propery',
   })
   @MaxLength(64)
   @IsString()
