@@ -89,6 +89,8 @@ model Languages {
   pronuncation_categoies Pronuncation_categoies[]
   partOfSpeeches         Part_of_speech[]
   propertyCategories     Property_categories[]
+  sourceDictionaries     Dictionaries[]           @relation("SourceLanguage")
+  targetDictionaries     Dictionaries[]           @relation("TargetLanguage")
 }
 
 model Pronuncation_categoies {
@@ -128,4 +130,16 @@ model Properties {
   description String?
   position    Int                 @default(1)
   category    Property_categories @relation(fields: [category_id], references: [id])
+}
+
+model Dictionaries {
+  id                 Int       @id @default(autoincrement())
+  title              String
+  description        String?
+  source_language_id Int
+  target_language_id Int
+  word_count         Int       @default(0)
+  is_active          Boolean   @default(true)
+  sourceLanguage     Languages @relation("SourceLanguage", fields: [source_language_id], references: [id])
+  targetLanguage     Languages @relation("TargetLanguage", fields: [target_language_id], references: [id])
 }

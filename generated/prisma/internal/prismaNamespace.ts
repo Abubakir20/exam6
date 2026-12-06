@@ -407,7 +407,8 @@ export const ModelName = {
   Pronuncation_categoies: 'Pronuncation_categoies',
   Part_of_speech: 'Part_of_speech',
   Property_categories: 'Property_categories',
-  Properties: 'Properties'
+  Properties: 'Properties',
+  Dictionaries: 'Dictionaries'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1242,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Dictionaries: {
+      payload: Prisma.$DictionariesPayload<ExtArgs>
+      fields: Prisma.DictionariesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DictionariesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DictionariesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        findFirst: {
+          args: Prisma.DictionariesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DictionariesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        findMany: {
+          args: Prisma.DictionariesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>[]
+        }
+        create: {
+          args: Prisma.DictionariesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        createMany: {
+          args: Prisma.DictionariesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DictionariesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>[]
+        }
+        delete: {
+          args: Prisma.DictionariesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        update: {
+          args: Prisma.DictionariesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        deleteMany: {
+          args: Prisma.DictionariesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DictionariesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DictionariesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>[]
+        }
+        upsert: {
+          args: Prisma.DictionariesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DictionariesPayload>
+        }
+        aggregate: {
+          args: Prisma.DictionariesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDictionaries>
+        }
+        groupBy: {
+          args: Prisma.DictionariesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DictionariesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DictionariesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DictionariesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1397,6 +1472,19 @@ export const PropertiesScalarFieldEnum = {
 } as const
 
 export type PropertiesScalarFieldEnum = (typeof PropertiesScalarFieldEnum)[keyof typeof PropertiesScalarFieldEnum]
+
+
+export const DictionariesScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  source_language_id: 'source_language_id',
+  target_language_id: 'target_language_id',
+  word_count: 'word_count',
+  is_active: 'is_active'
+} as const
+
+export type DictionariesScalarFieldEnum = (typeof DictionariesScalarFieldEnum)[keyof typeof DictionariesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1667,6 +1755,7 @@ export type GlobalOmitConfig = {
   part_of_speech?: Prisma.Part_of_speechOmit
   property_categories?: Prisma.Property_categoriesOmit
   properties?: Prisma.PropertiesOmit
+  dictionaries?: Prisma.DictionariesOmit
 }
 
 /* Types for Logging */

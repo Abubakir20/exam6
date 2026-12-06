@@ -10,6 +10,7 @@ import { LanguageModule } from './modules/language/language.module';
 import { PartOfSpeechModule } from './modules/part-of-speech/part-of-speech.module';
 import { PropertyCategoryModule } from './modules/property-category/property-category.module';
 import { PropertyModule } from './modules/property/property.module';
+import { DictionaryModule } from './modules/dictionary/dictionary.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -25,6 +26,7 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     PartOfSpeechModule,
     PropertyCategoryModule,
     PropertyModule,
+    DictionaryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

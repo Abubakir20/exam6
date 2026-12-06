@@ -94,3 +94,8 @@ export type Property_categories = Prisma.Property_categoriesModel
  * 
  */
 export type Properties = Prisma.PropertiesModel
+/**
+ * Model Dictionaries
+ * 
+ */
+export type Dictionaries = Prisma.DictionariesModel

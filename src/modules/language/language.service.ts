@@ -63,6 +63,8 @@ export class LanguageService {
             partOfSpeeches: true,
             propertyCategories: true,
             pronuncation_categoies: true,
+            sourceDictionaries: true,
+            targetDictionaries: true,
           },
         },
       },
@@ -71,9 +73,20 @@ export class LanguageService {
       throw new NotFoundException('Language not found');
     }
 
-    const { partOfSpeeches, propertyCategories, pronuncation_categoies } =
-      language._count;
-    if (partOfSpeeches || propertyCategories || pronuncation_categoies) {
+    const {
+      partOfSpeeches,
+      propertyCategories,
+      pronuncation_categoies,
+      sourceDictionaries,
+      targetDictionaries,
+    } = language._count;
+    if (
+      partOfSpeeches ||
+      propertyCategories ||
+      pronuncation_categoies ||
+      sourceDictionaries ||
+      targetDictionaries
+    ) {
       throw new BadRequestException('Language is being used');
     }
 
