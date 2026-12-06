@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -117,6 +118,13 @@ export class PropertyCategoryService {
 
   async delete(id: number) {
     await this.getById(id);
+
+    const isUsed = await this.db.properties.findFirst({
+      where: { category_id: id },
+    });
+    if (isUsed) {
+      throw new BadRequestException('Property category is being used');
+    }
 
     await this.db.property_categories.delete({ where: { id } });
 

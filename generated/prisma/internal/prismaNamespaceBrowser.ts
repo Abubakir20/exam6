@@ -60,7 +60,8 @@ export const ModelName = {
   Languages: 'Languages',
   Pronuncation_categoies: 'Pronuncation_categoies',
   Part_of_speech: 'Part_of_speech',
-  Property_categories: 'Property_categories'
+  Property_categories: 'Property_categories',
+  Properties: 'Properties'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -185,6 +186,17 @@ export const Property_categoriesScalarFieldEnum = {
 } as const
 
 export type Property_categoriesScalarFieldEnum = (typeof Property_categoriesScalarFieldEnum)[keyof typeof Property_categoriesScalarFieldEnum]
+
+
+export const PropertiesScalarFieldEnum = {
+  id: 'id',
+  category_id: 'category_id',
+  value: 'value',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type PropertiesScalarFieldEnum = (typeof PropertiesScalarFieldEnum)[keyof typeof PropertiesScalarFieldEnum]
 
 
 export const SortOrder = {

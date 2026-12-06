@@ -406,7 +406,8 @@ export const ModelName = {
   Languages: 'Languages',
   Pronuncation_categoies: 'Pronuncation_categoies',
   Part_of_speech: 'Part_of_speech',
-  Property_categories: 'Property_categories'
+  Property_categories: 'Property_categories',
+  Properties: 'Properties'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Properties: {
+      payload: Prisma.$PropertiesPayload<ExtArgs>
+      fields: Prisma.PropertiesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertiesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertiesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        findFirst: {
+          args: Prisma.PropertiesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertiesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        findMany: {
+          args: Prisma.PropertiesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>[]
+        }
+        create: {
+          args: Prisma.PropertiesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        createMany: {
+          args: Prisma.PropertiesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PropertiesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>[]
+        }
+        delete: {
+          args: Prisma.PropertiesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        update: {
+          args: Prisma.PropertiesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertiesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertiesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PropertiesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>[]
+        }
+        upsert: {
+          args: Prisma.PropertiesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertiesPayload>
+        }
+        aggregate: {
+          args: Prisma.PropertiesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProperties>
+        }
+        groupBy: {
+          args: Prisma.PropertiesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertiesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertiesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertiesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1311,6 +1386,17 @@ export const Property_categoriesScalarFieldEnum = {
 } as const
 
 export type Property_categoriesScalarFieldEnum = (typeof Property_categoriesScalarFieldEnum)[keyof typeof Property_categoriesScalarFieldEnum]
+
+
+export const PropertiesScalarFieldEnum = {
+  id: 'id',
+  category_id: 'category_id',
+  value: 'value',
+  description: 'description',
+  position: 'position'
+} as const
+
+export type PropertiesScalarFieldEnum = (typeof PropertiesScalarFieldEnum)[keyof typeof PropertiesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1580,6 +1666,7 @@ export type GlobalOmitConfig = {
   pronuncation_categoies?: Prisma.Pronuncation_categoiesOmit
   part_of_speech?: Prisma.Part_of_speechOmit
   property_categories?: Prisma.Property_categoriesOmit
+  properties?: Prisma.PropertiesOmit
 }
 
 /* Types for Logging */

@@ -233,6 +233,7 @@ export type Property_categoriesWhereInput = {
   is_mutually_exclusive?: Prisma.BoolFilter<"Property_categories"> | boolean
   position?: Prisma.IntFilter<"Property_categories"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  properties?: Prisma.PropertiesListRelationFilter
 }
 
 export type Property_categoriesOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type Property_categoriesOrderByWithRelationInput = {
   is_mutually_exclusive?: Prisma.SortOrder
   position?: Prisma.SortOrder
   languages?: Prisma.LanguagesOrderByWithRelationInput
+  properties?: Prisma.PropertiesOrderByRelationAggregateInput
 }
 
 export type Property_categoriesWhereUniqueInput = Prisma.AtLeast<{
@@ -256,6 +258,7 @@ export type Property_categoriesWhereUniqueInput = Prisma.AtLeast<{
   is_mutually_exclusive?: Prisma.BoolFilter<"Property_categories"> | boolean
   position?: Prisma.IntFilter<"Property_categories"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  properties?: Prisma.PropertiesListRelationFilter
 }, "id">
 
 export type Property_categoriesOrderByWithAggregationInput = {
@@ -290,6 +293,7 @@ export type Property_categoriesCreateInput = {
   is_mutually_exclusive?: boolean
   position?: number
   languages: Prisma.LanguagesCreateNestedOneWithoutPropertyCategoriesInput
+  properties?: Prisma.PropertiesCreateNestedManyWithoutCategoryInput
 }
 
 export type Property_categoriesUncheckedCreateInput = {
@@ -299,6 +303,7 @@ export type Property_categoriesUncheckedCreateInput = {
   description: string
   is_mutually_exclusive?: boolean
   position?: number
+  properties?: Prisma.PropertiesUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type Property_categoriesUpdateInput = {
@@ -307,6 +312,7 @@ export type Property_categoriesUpdateInput = {
   is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   languages?: Prisma.LanguagesUpdateOneRequiredWithoutPropertyCategoriesNestedInput
+  properties?: Prisma.PropertiesUpdateManyWithoutCategoryNestedInput
 }
 
 export type Property_categoriesUncheckedUpdateInput = {
@@ -316,6 +322,7 @@ export type Property_categoriesUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  properties?: Prisma.PropertiesUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type Property_categoriesCreateManyInput = {
@@ -392,6 +399,11 @@ export type Property_categoriesSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type Property_categoriesScalarRelationFilter = {
+  is?: Prisma.Property_categoriesWhereInput
+  isNot?: Prisma.Property_categoriesWhereInput
+}
+
 export type Property_categoriesCreateNestedManyWithoutLanguagesInput = {
   create?: Prisma.XOR<Prisma.Property_categoriesCreateWithoutLanguagesInput, Prisma.Property_categoriesUncheckedCreateWithoutLanguagesInput> | Prisma.Property_categoriesCreateWithoutLanguagesInput[] | Prisma.Property_categoriesUncheckedCreateWithoutLanguagesInput[]
   connectOrCreate?: Prisma.Property_categoriesCreateOrConnectWithoutLanguagesInput | Prisma.Property_categoriesCreateOrConnectWithoutLanguagesInput[]
@@ -434,11 +446,26 @@ export type Property_categoriesUncheckedUpdateManyWithoutLanguagesNestedInput = 
   deleteMany?: Prisma.Property_categoriesScalarWhereInput | Prisma.Property_categoriesScalarWhereInput[]
 }
 
+export type Property_categoriesCreateNestedOneWithoutPropertiesInput = {
+  create?: Prisma.XOR<Prisma.Property_categoriesCreateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedCreateWithoutPropertiesInput>
+  connectOrCreate?: Prisma.Property_categoriesCreateOrConnectWithoutPropertiesInput
+  connect?: Prisma.Property_categoriesWhereUniqueInput
+}
+
+export type Property_categoriesUpdateOneRequiredWithoutPropertiesNestedInput = {
+  create?: Prisma.XOR<Prisma.Property_categoriesCreateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedCreateWithoutPropertiesInput>
+  connectOrCreate?: Prisma.Property_categoriesCreateOrConnectWithoutPropertiesInput
+  upsert?: Prisma.Property_categoriesUpsertWithoutPropertiesInput
+  connect?: Prisma.Property_categoriesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.Property_categoriesUpdateToOneWithWhereWithoutPropertiesInput, Prisma.Property_categoriesUpdateWithoutPropertiesInput>, Prisma.Property_categoriesUncheckedUpdateWithoutPropertiesInput>
+}
+
 export type Property_categoriesCreateWithoutLanguagesInput = {
   title: string
   description: string
   is_mutually_exclusive?: boolean
   position?: number
+  properties?: Prisma.PropertiesCreateNestedManyWithoutCategoryInput
 }
 
 export type Property_categoriesUncheckedCreateWithoutLanguagesInput = {
@@ -447,6 +474,7 @@ export type Property_categoriesUncheckedCreateWithoutLanguagesInput = {
   description: string
   is_mutually_exclusive?: boolean
   position?: number
+  properties?: Prisma.PropertiesUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type Property_categoriesCreateOrConnectWithoutLanguagesInput = {
@@ -487,6 +515,56 @@ export type Property_categoriesScalarWhereInput = {
   position?: Prisma.IntFilter<"Property_categories"> | number
 }
 
+export type Property_categoriesCreateWithoutPropertiesInput = {
+  title: string
+  description: string
+  is_mutually_exclusive?: boolean
+  position?: number
+  languages: Prisma.LanguagesCreateNestedOneWithoutPropertyCategoriesInput
+}
+
+export type Property_categoriesUncheckedCreateWithoutPropertiesInput = {
+  id?: number
+  language_id: number
+  title: string
+  description: string
+  is_mutually_exclusive?: boolean
+  position?: number
+}
+
+export type Property_categoriesCreateOrConnectWithoutPropertiesInput = {
+  where: Prisma.Property_categoriesWhereUniqueInput
+  create: Prisma.XOR<Prisma.Property_categoriesCreateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedCreateWithoutPropertiesInput>
+}
+
+export type Property_categoriesUpsertWithoutPropertiesInput = {
+  update: Prisma.XOR<Prisma.Property_categoriesUpdateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedUpdateWithoutPropertiesInput>
+  create: Prisma.XOR<Prisma.Property_categoriesCreateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedCreateWithoutPropertiesInput>
+  where?: Prisma.Property_categoriesWhereInput
+}
+
+export type Property_categoriesUpdateToOneWithWhereWithoutPropertiesInput = {
+  where?: Prisma.Property_categoriesWhereInput
+  data: Prisma.XOR<Prisma.Property_categoriesUpdateWithoutPropertiesInput, Prisma.Property_categoriesUncheckedUpdateWithoutPropertiesInput>
+}
+
+export type Property_categoriesUpdateWithoutPropertiesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  languages?: Prisma.LanguagesUpdateOneRequiredWithoutPropertyCategoriesNestedInput
+}
+
+export type Property_categoriesUncheckedUpdateWithoutPropertiesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  language_id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type Property_categoriesCreateManyLanguagesInput = {
   id?: number
   title: string
@@ -500,6 +578,7 @@ export type Property_categoriesUpdateWithoutLanguagesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  properties?: Prisma.PropertiesUpdateManyWithoutCategoryNestedInput
 }
 
 export type Property_categoriesUncheckedUpdateWithoutLanguagesInput = {
@@ -508,6 +587,7 @@ export type Property_categoriesUncheckedUpdateWithoutLanguagesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   is_mutually_exclusive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  properties?: Prisma.PropertiesUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type Property_categoriesUncheckedUpdateManyWithoutLanguagesInput = {
@@ -519,6 +599,35 @@ export type Property_categoriesUncheckedUpdateManyWithoutLanguagesInput = {
 }
 
 
+/**
+ * Count Type Property_categoriesCountOutputType
+ */
+
+export type Property_categoriesCountOutputType = {
+  properties: number
+}
+
+export type Property_categoriesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  properties?: boolean | Property_categoriesCountOutputTypeCountPropertiesArgs
+}
+
+/**
+ * Property_categoriesCountOutputType without action
+ */
+export type Property_categoriesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Property_categoriesCountOutputType
+   */
+  select?: Prisma.Property_categoriesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Property_categoriesCountOutputType without action
+ */
+export type Property_categoriesCountOutputTypeCountPropertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertiesWhereInput
+}
+
 
 export type Property_categoriesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -528,6 +637,8 @@ export type Property_categoriesSelect<ExtArgs extends runtime.Types.Extensions.I
   is_mutually_exclusive?: boolean
   position?: boolean
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  properties?: boolean | Prisma.Property_categories$propertiesArgs<ExtArgs>
+  _count?: boolean | Prisma.Property_categoriesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["property_categories"]>
 
 export type Property_categoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -562,6 +673,8 @@ export type Property_categoriesSelectScalar = {
 export type Property_categoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language_id" | "title" | "description" | "is_mutually_exclusive" | "position", ExtArgs["result"]["property_categories"]>
 export type Property_categoriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  properties?: boolean | Prisma.Property_categories$propertiesArgs<ExtArgs>
+  _count?: boolean | Prisma.Property_categoriesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type Property_categoriesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
@@ -574,6 +687,7 @@ export type $Property_categoriesPayload<ExtArgs extends runtime.Types.Extensions
   name: "Property_categories"
   objects: {
     languages: Prisma.$LanguagesPayload<ExtArgs>
+    properties: Prisma.$PropertiesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -977,6 +1091,7 @@ readonly fields: Property_categoriesFieldRefs;
 export interface Prisma__Property_categoriesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   languages<T extends Prisma.LanguagesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LanguagesDefaultArgs<ExtArgs>>): Prisma.Prisma__LanguagesClient<runtime.Types.Result.GetResult<Prisma.$LanguagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  properties<T extends Prisma.Property_categories$propertiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property_categories$propertiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertiesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1410,6 +1525,30 @@ export type Property_categoriesDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Property_categories to delete.
    */
   limit?: number
+}
+
+/**
+ * Property_categories.properties
+ */
+export type Property_categories$propertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Properties
+   */
+  select?: Prisma.PropertiesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Properties
+   */
+  omit?: Prisma.PropertiesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertiesInclude<ExtArgs> | null
+  where?: Prisma.PropertiesWhereInput
+  orderBy?: Prisma.PropertiesOrderByWithRelationInput | Prisma.PropertiesOrderByWithRelationInput[]
+  cursor?: Prisma.PropertiesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertiesScalarFieldEnum | Prisma.PropertiesScalarFieldEnum[]
 }
 
 /**

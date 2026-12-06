@@ -38,4 +38,10 @@ export const permissions = [
   { resource: 'property-category', action: 'get' },
   { resource: 'property-category', action: 'update' },
   { resource: 'property-category', action: 'delete' },
+
+  { resource: 'property', action: 'create' },
+  { resource: 'property', action: 'get-all' },
+  { resource: 'property', action: 'get' },
+  { resource: 'property', action: 'update' },
+  { resource: 'property', action: 'delete' },
 ];

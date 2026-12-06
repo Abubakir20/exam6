@@ -67,3 +67,8 @@ export type Part_of_speech = Prisma.Part_of_speechModel
  * 
  */
 export type Property_categories = Prisma.Property_categoriesModel
+/**
+ * Model Properties
+ * 
+ */
+export type Properties = Prisma.PropertiesModel
