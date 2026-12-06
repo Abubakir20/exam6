@@ -20,4 +20,10 @@ export const permissions = [
   { resource: 'user', action: 'delete' },
   { resource: 'user', action: 'assign-role' },
   { resource: 'user', action: 'remove-role' },
+
+  { resource: 'language', action: 'create' },
+  { resource: 'language', action: 'get-all' },
+  { resource: 'language', action: 'get' },
+  { resource: 'language', action: 'update' },
+  { resource: 'language', action: 'delete' },
 ];
