@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { IsInt, IsNotEmpty, IsString, MaxLength, Min } from 'class-validator';
 
 export class CreateWordDto {
   @ApiProperty({
@@ -7,6 +7,7 @@ export class CreateWordDto {
     example: 1,
     description: "dictionary's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   dictionary_id!: number;
@@ -16,6 +17,7 @@ export class CreateWordDto {
     example: 1,
     description: "part of speech's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   part_of_speech_id!: number;

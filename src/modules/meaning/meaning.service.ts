@@ -113,6 +113,11 @@ export class MeaningService {
   async delete(id: number) {
     await this.getById(id);
 
+    const examples = await this.db.examples.count({ where: { meaning_id: id } });
+    if (examples) {
+      throw new BadRequestException('Meaning is being used');
+    }
+
     await this.db.meanings.delete({ where: { id } });
 
     return successRes({ message: 'Meaning deleted successfully' }, 204);

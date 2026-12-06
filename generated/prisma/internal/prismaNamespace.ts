@@ -410,7 +410,8 @@ export const ModelName = {
   Properties: 'Properties',
   Dictionaries: 'Dictionaries',
   Words: 'Words',
-  Meanings: 'Meanings'
+  Meanings: 'Meanings',
+  Examples: 'Examples'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings" | "examples"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1467,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Examples: {
+      payload: Prisma.$ExamplesPayload<ExtArgs>
+      fields: Prisma.ExamplesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExamplesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExamplesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        findFirst: {
+          args: Prisma.ExamplesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExamplesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        findMany: {
+          args: Prisma.ExamplesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>[]
+        }
+        create: {
+          args: Prisma.ExamplesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        createMany: {
+          args: Prisma.ExamplesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExamplesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>[]
+        }
+        delete: {
+          args: Prisma.ExamplesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        update: {
+          args: Prisma.ExamplesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExamplesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExamplesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExamplesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExamplesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExamplesPayload>
+        }
+        aggregate: {
+          args: Prisma.ExamplesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExamples>
+        }
+        groupBy: {
+          args: Prisma.ExamplesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamplesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExamplesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExamplesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1660,6 +1735,16 @@ export const MeaningsScalarFieldEnum = {
 } as const
 
 export type MeaningsScalarFieldEnum = (typeof MeaningsScalarFieldEnum)[keyof typeof MeaningsScalarFieldEnum]
+
+
+export const ExamplesScalarFieldEnum = {
+  id: 'id',
+  meaning_id: 'meaning_id',
+  value: 'value',
+  usage: 'usage'
+} as const
+
+export type ExamplesScalarFieldEnum = (typeof ExamplesScalarFieldEnum)[keyof typeof ExamplesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1947,6 +2032,7 @@ export type GlobalOmitConfig = {
   dictionaries?: Prisma.DictionariesOmit
   words?: Prisma.WordsOmit
   meanings?: Prisma.MeaningsOmit
+  examples?: Prisma.ExamplesOmit
 }
 
 /* Types for Logging */

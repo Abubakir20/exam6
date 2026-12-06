@@ -6,6 +6,7 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  Min,
 } from 'class-validator';
 
 export class CreateDictionaryDto {
@@ -33,6 +34,7 @@ export class CreateDictionaryDto {
     example: 1,
     description: "source language's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   source_language_id!: number;
@@ -42,6 +44,7 @@ export class CreateDictionaryDto {
     example: 2,
     description: "target language's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   target_language_id!: number;

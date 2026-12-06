@@ -16,6 +16,7 @@ export class CreateMeaningDto {
     example: 1,
     description: "word's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   word_id!: number;

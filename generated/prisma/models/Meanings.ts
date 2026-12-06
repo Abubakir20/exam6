@@ -249,6 +249,7 @@ export type MeaningsWhereInput = {
   cefr_level?: Prisma.EnumCefrLevelNullableFilter<"Meanings"> | $Enums.CefrLevel | null
   position?: Prisma.IntFilter<"Meanings"> | number
   word?: Prisma.XOR<Prisma.WordsScalarRelationFilter, Prisma.WordsWhereInput>
+  examples?: Prisma.ExamplesListRelationFilter
 }
 
 export type MeaningsOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type MeaningsOrderByWithRelationInput = {
   cefr_level?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   word?: Prisma.WordsOrderByWithRelationInput
+  examples?: Prisma.ExamplesOrderByRelationAggregateInput
 }
 
 export type MeaningsWhereUniqueInput = Prisma.AtLeast<{
@@ -276,6 +278,7 @@ export type MeaningsWhereUniqueInput = Prisma.AtLeast<{
   cefr_level?: Prisma.EnumCefrLevelNullableFilter<"Meanings"> | $Enums.CefrLevel | null
   position?: Prisma.IntFilter<"Meanings"> | number
   word?: Prisma.XOR<Prisma.WordsScalarRelationFilter, Prisma.WordsWhereInput>
+  examples?: Prisma.ExamplesListRelationFilter
 }, "id">
 
 export type MeaningsOrderByWithAggregationInput = {
@@ -316,6 +319,7 @@ export type MeaningsCreateInput = {
   cefr_level?: $Enums.CefrLevel | null
   position?: number
   word: Prisma.WordsCreateNestedOneWithoutMeaningsInput
+  examples?: Prisma.ExamplesCreateNestedManyWithoutMeaningInput
 }
 
 export type MeaningsUncheckedCreateInput = {
@@ -327,6 +331,7 @@ export type MeaningsUncheckedCreateInput = {
   notes?: string | null
   cefr_level?: $Enums.CefrLevel | null
   position?: number
+  examples?: Prisma.ExamplesUncheckedCreateNestedManyWithoutMeaningInput
 }
 
 export type MeaningsUpdateInput = {
@@ -337,6 +342,7 @@ export type MeaningsUpdateInput = {
   cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   word?: Prisma.WordsUpdateOneRequiredWithoutMeaningsNestedInput
+  examples?: Prisma.ExamplesUpdateManyWithoutMeaningNestedInput
 }
 
 export type MeaningsUncheckedUpdateInput = {
@@ -348,6 +354,7 @@ export type MeaningsUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  examples?: Prisma.ExamplesUncheckedUpdateManyWithoutMeaningNestedInput
 }
 
 export type MeaningsCreateManyInput = {
@@ -436,6 +443,11 @@ export type MeaningsSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type MeaningsScalarRelationFilter = {
+  is?: Prisma.MeaningsWhereInput
+  isNot?: Prisma.MeaningsWhereInput
+}
+
 export type MeaningsCreateNestedManyWithoutWordInput = {
   create?: Prisma.XOR<Prisma.MeaningsCreateWithoutWordInput, Prisma.MeaningsUncheckedCreateWithoutWordInput> | Prisma.MeaningsCreateWithoutWordInput[] | Prisma.MeaningsUncheckedCreateWithoutWordInput[]
   connectOrCreate?: Prisma.MeaningsCreateOrConnectWithoutWordInput | Prisma.MeaningsCreateOrConnectWithoutWordInput[]
@@ -482,6 +494,20 @@ export type NullableEnumCefrLevelFieldUpdateOperationsInput = {
   set?: $Enums.CefrLevel | null
 }
 
+export type MeaningsCreateNestedOneWithoutExamplesInput = {
+  create?: Prisma.XOR<Prisma.MeaningsCreateWithoutExamplesInput, Prisma.MeaningsUncheckedCreateWithoutExamplesInput>
+  connectOrCreate?: Prisma.MeaningsCreateOrConnectWithoutExamplesInput
+  connect?: Prisma.MeaningsWhereUniqueInput
+}
+
+export type MeaningsUpdateOneRequiredWithoutExamplesNestedInput = {
+  create?: Prisma.XOR<Prisma.MeaningsCreateWithoutExamplesInput, Prisma.MeaningsUncheckedCreateWithoutExamplesInput>
+  connectOrCreate?: Prisma.MeaningsCreateOrConnectWithoutExamplesInput
+  upsert?: Prisma.MeaningsUpsertWithoutExamplesInput
+  connect?: Prisma.MeaningsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MeaningsUpdateToOneWithWhereWithoutExamplesInput, Prisma.MeaningsUpdateWithoutExamplesInput>, Prisma.MeaningsUncheckedUpdateWithoutExamplesInput>
+}
+
 export type MeaningsCreateWithoutWordInput = {
   short_value?: string | null
   value: string
@@ -489,6 +515,7 @@ export type MeaningsCreateWithoutWordInput = {
   notes?: string | null
   cefr_level?: $Enums.CefrLevel | null
   position?: number
+  examples?: Prisma.ExamplesCreateNestedManyWithoutMeaningInput
 }
 
 export type MeaningsUncheckedCreateWithoutWordInput = {
@@ -499,6 +526,7 @@ export type MeaningsUncheckedCreateWithoutWordInput = {
   notes?: string | null
   cefr_level?: $Enums.CefrLevel | null
   position?: number
+  examples?: Prisma.ExamplesUncheckedCreateNestedManyWithoutMeaningInput
 }
 
 export type MeaningsCreateOrConnectWithoutWordInput = {
@@ -541,6 +569,64 @@ export type MeaningsScalarWhereInput = {
   position?: Prisma.IntFilter<"Meanings"> | number
 }
 
+export type MeaningsCreateWithoutExamplesInput = {
+  short_value?: string | null
+  value: string
+  normalized_value?: string | null
+  notes?: string | null
+  cefr_level?: $Enums.CefrLevel | null
+  position?: number
+  word: Prisma.WordsCreateNestedOneWithoutMeaningsInput
+}
+
+export type MeaningsUncheckedCreateWithoutExamplesInput = {
+  id?: number
+  word_id: number
+  short_value?: string | null
+  value: string
+  normalized_value?: string | null
+  notes?: string | null
+  cefr_level?: $Enums.CefrLevel | null
+  position?: number
+}
+
+export type MeaningsCreateOrConnectWithoutExamplesInput = {
+  where: Prisma.MeaningsWhereUniqueInput
+  create: Prisma.XOR<Prisma.MeaningsCreateWithoutExamplesInput, Prisma.MeaningsUncheckedCreateWithoutExamplesInput>
+}
+
+export type MeaningsUpsertWithoutExamplesInput = {
+  update: Prisma.XOR<Prisma.MeaningsUpdateWithoutExamplesInput, Prisma.MeaningsUncheckedUpdateWithoutExamplesInput>
+  create: Prisma.XOR<Prisma.MeaningsCreateWithoutExamplesInput, Prisma.MeaningsUncheckedCreateWithoutExamplesInput>
+  where?: Prisma.MeaningsWhereInput
+}
+
+export type MeaningsUpdateToOneWithWhereWithoutExamplesInput = {
+  where?: Prisma.MeaningsWhereInput
+  data: Prisma.XOR<Prisma.MeaningsUpdateWithoutExamplesInput, Prisma.MeaningsUncheckedUpdateWithoutExamplesInput>
+}
+
+export type MeaningsUpdateWithoutExamplesInput = {
+  short_value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  normalized_value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  word?: Prisma.WordsUpdateOneRequiredWithoutMeaningsNestedInput
+}
+
+export type MeaningsUncheckedUpdateWithoutExamplesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  word_id?: Prisma.IntFieldUpdateOperationsInput | number
+  short_value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  normalized_value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type MeaningsCreateManyWordInput = {
   id?: number
   short_value?: string | null
@@ -558,6 +644,7 @@ export type MeaningsUpdateWithoutWordInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  examples?: Prisma.ExamplesUpdateManyWithoutMeaningNestedInput
 }
 
 export type MeaningsUncheckedUpdateWithoutWordInput = {
@@ -568,6 +655,7 @@ export type MeaningsUncheckedUpdateWithoutWordInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cefr_level?: Prisma.NullableEnumCefrLevelFieldUpdateOperationsInput | $Enums.CefrLevel | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  examples?: Prisma.ExamplesUncheckedUpdateManyWithoutMeaningNestedInput
 }
 
 export type MeaningsUncheckedUpdateManyWithoutWordInput = {
@@ -581,6 +669,35 @@ export type MeaningsUncheckedUpdateManyWithoutWordInput = {
 }
 
 
+/**
+ * Count Type MeaningsCountOutputType
+ */
+
+export type MeaningsCountOutputType = {
+  examples: number
+}
+
+export type MeaningsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  examples?: boolean | MeaningsCountOutputTypeCountExamplesArgs
+}
+
+/**
+ * MeaningsCountOutputType without action
+ */
+export type MeaningsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MeaningsCountOutputType
+   */
+  select?: Prisma.MeaningsCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MeaningsCountOutputType without action
+ */
+export type MeaningsCountOutputTypeCountExamplesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExamplesWhereInput
+}
+
 
 export type MeaningsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -592,6 +709,8 @@ export type MeaningsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   cefr_level?: boolean
   position?: boolean
   word?: boolean | Prisma.WordsDefaultArgs<ExtArgs>
+  examples?: boolean | Prisma.Meanings$examplesArgs<ExtArgs>
+  _count?: boolean | Prisma.MeaningsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["meanings"]>
 
 export type MeaningsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -632,6 +751,8 @@ export type MeaningsSelectScalar = {
 export type MeaningsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "word_id" | "short_value" | "value" | "normalized_value" | "notes" | "cefr_level" | "position", ExtArgs["result"]["meanings"]>
 export type MeaningsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   word?: boolean | Prisma.WordsDefaultArgs<ExtArgs>
+  examples?: boolean | Prisma.Meanings$examplesArgs<ExtArgs>
+  _count?: boolean | Prisma.MeaningsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MeaningsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   word?: boolean | Prisma.WordsDefaultArgs<ExtArgs>
@@ -644,6 +765,7 @@ export type $MeaningsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Meanings"
   objects: {
     word: Prisma.$WordsPayload<ExtArgs>
+    examples: Prisma.$ExamplesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1049,6 +1171,7 @@ readonly fields: MeaningsFieldRefs;
 export interface Prisma__MeaningsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   word<T extends Prisma.WordsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WordsDefaultArgs<ExtArgs>>): Prisma.Prisma__WordsClient<runtime.Types.Result.GetResult<Prisma.$WordsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  examples<T extends Prisma.Meanings$examplesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Meanings$examplesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamplesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1484,6 +1607,30 @@ export type MeaningsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Meanings to delete.
    */
   limit?: number
+}
+
+/**
+ * Meanings.examples
+ */
+export type Meanings$examplesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Examples
+   */
+  select?: Prisma.ExamplesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Examples
+   */
+  omit?: Prisma.ExamplesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExamplesInclude<ExtArgs> | null
+  where?: Prisma.ExamplesWhereInput
+  orderBy?: Prisma.ExamplesOrderByWithRelationInput | Prisma.ExamplesOrderByWithRelationInput[]
+  cursor?: Prisma.ExamplesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExamplesScalarFieldEnum | Prisma.ExamplesScalarFieldEnum[]
 }
 
 /**

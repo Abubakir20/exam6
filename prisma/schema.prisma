@@ -178,4 +178,13 @@ model Meanings {
   cefr_level       CefrLevel?
   position         Int        @default(1)
   word             Words      @relation(fields: [word_id], references: [id])
+  examples         Examples[]
+}
+
+model Examples {
+  id         Int      @id @default(autoincrement())
+  meaning_id Int
+  value      String
+  usage      String
+  meaning    Meanings @relation(fields: [meaning_id], references: [id])
 }

@@ -14,6 +14,7 @@ export class CreatePartOfSpeechDto {
     example: 1,
     description: "language's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   language_id!: number;

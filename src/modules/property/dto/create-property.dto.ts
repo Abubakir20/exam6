@@ -14,6 +14,7 @@ export class CreatePropertyDto {
     example: 1,
     description: "property category's id",
   })
+  @Min(1)
   @IsInt()
   @IsNotEmpty()
   category_id!: number;
