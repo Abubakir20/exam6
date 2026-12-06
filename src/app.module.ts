@@ -12,6 +12,7 @@ import { PropertyCategoryModule } from './modules/property-category/property-cat
 import { PropertyModule } from './modules/property/property.module';
 import { DictionaryModule } from './modules/dictionary/dictionary.module';
 import { WordModule } from './modules/word/word.module';
+import { MeaningModule } from './modules/meaning/meaning.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -29,6 +30,7 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     PropertyModule,
     DictionaryModule,
     WordModule,
+    MeaningModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

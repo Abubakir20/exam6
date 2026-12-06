@@ -167,6 +167,23 @@ export type BoolWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
 }
 
+export type EnumCefrLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CefrLevel | Prisma.EnumCefrLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel> | $Enums.CefrLevel | null
+}
+
+export type EnumCefrLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CefrLevel | Prisma.EnumCefrLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCefrLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CefrLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -331,6 +348,23 @@ export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedBoolFilter<$PrismaModel>
   _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
+export type NestedEnumCefrLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CefrLevel | Prisma.EnumCefrLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel> | $Enums.CefrLevel | null
+}
+
+export type NestedEnumCefrLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CefrLevel | Prisma.EnumCefrLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CefrLevel[] | Prisma.ListEnumCefrLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCefrLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CefrLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCefrLevelNullableFilter<$PrismaModel>
 }
 
 

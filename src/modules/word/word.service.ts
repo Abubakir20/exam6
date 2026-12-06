@@ -128,9 +128,15 @@ export class WordService {
   }
 
   async delete(id: number) {
-    const word = await this.db.words.findUnique({ where: { id } });
+    const word = await this.db.words.findUnique({
+      where: { id },
+      include: { _count: { select: { meanings: true } } },
+    });
     if (!word) {
       throw new NotFoundException('Word not found');
+    }
+    if (word._count.meanings) {
+      throw new BadRequestException('Word is being used');
     }
 
     await this.db.$transaction([

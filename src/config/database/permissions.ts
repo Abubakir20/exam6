@@ -56,4 +56,10 @@ export const permissions = [
   { resource: 'word', action: 'get' },
   { resource: 'word', action: 'update' },
   { resource: 'word', action: 'delete' },
+
+  { resource: 'meaning', action: 'create' },
+  { resource: 'meaning', action: 'get-all' },
+  { resource: 'meaning', action: 'get' },
+  { resource: 'meaning', action: 'update' },
+  { resource: 'meaning', action: 'delete' },
 ];

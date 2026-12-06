@@ -1,0 +1,146 @@
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { PrismaService } from '../../config/database/prisma.service';
+import { successRes } from '../../core/helper/success-response';
+import { CefrLevel } from '../../core/enum';
+import { CreateMeaningDto } from './dto/create-meaning.dto';
+import { UpdateMeaningDto } from './dto/update-meaning.dto';
+
+@Injectable()
+export class MeaningService {
+  constructor(private readonly db: PrismaService) {}
+
+  async create(dto: CreateMeaningDto) {
+    const { word_id, short_value, notes, cefr_level, position } = dto;
+    const value = dto.value.trim().replace(/\s+/g, " ");
+    const normalized_value = this.normalize(value);
+    if (!normalized_value) {
+      throw new BadRequestException('Meaning value should not be empty');
+    }
+
+    await this.checkWord(word_id);
+    await this.checkExists(word_id, normalized_value);
+
+    return successRes(
+      await this.db.meanings.create({
+        data: {
+          word_id,
+          short_value,
+          value,
+          normalized_value,
+          notes,
+          cefr_level,
+          position,
+        },
+      }),
+      201,
+    );
+  }
+
+  async getAll(word_id?: number, cefr_level?: CefrLevel) {
+    return successRes(
+      await this.db.meanings.findMany({
+        where: {
+          ...(word_id ? { word_id } : {}),
+          ...(cefr_level ? { cefr_level } : {}),
+        },
+        orderBy: [{ word_id: 'asc' }, { position: 'asc' }],
+      }),
+    );
+  }
+
+  async getById(id: number) {
+    const meaning = await this.db.meanings.findUnique({
+      where: { id },
+      include: { word: true },
+    });
+    if (!meaning) {
+      throw new NotFoundException('Meaning not found');
+    }
+    return successRes(meaning);
+  }
+
+  async update(id: number, dto: UpdateMeaningDto) {
+    const { word_id, short_value, notes, cefr_level, position } = dto;
+
+    const meaning = await this.db.meanings.findUnique({ where: { id } });
+    if (!meaning) {
+      throw new NotFoundException('Meaning not found');
+    }
+
+    let value: string | undefined;
+    let normalized_value: string | undefined;
+    if (dto.value !== undefined) {
+      value = dto.value.trim().replace(/\s+/g, " ");
+      normalized_value = this.normalize(value);
+      if (!normalized_value) {
+        throw new BadRequestException('Meaning value should not be empty');
+      }
+    }
+
+    if (word_id) {
+      await this.checkWord(word_id);
+    }
+
+    if (normalized_value || word_id) {
+      await this.checkExists(
+        word_id ?? meaning.word_id,
+        normalized_value ?? meaning.normalized_value ?? '',
+        id,
+      );
+    }
+
+    return successRes(
+      await this.db.meanings.update({
+        where: { id },
+        data: {
+          word_id,
+          short_value,
+          value,
+          normalized_value,
+          notes,
+          cefr_level,
+          position,
+        },
+      }),
+    );
+  }
+
+  async delete(id: number) {
+    await this.getById(id);
+
+    await this.db.meanings.delete({ where: { id } });
+
+    return successRes({ message: 'Meaning deleted successfully' }, 204);
+  }
+
+  private normalize(value: string) {
+    return value.trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  private async checkWord(word_id: number) {
+    const word = await this.db.words.findUnique({ where: { id: word_id } });
+    if (!word) {
+      throw new NotFoundException('Word not found');
+    }
+  }
+
+  private async checkExists(
+    word_id: number,
+    normalized_value: string,
+    id?: number,
+  ) {
+    const exist = await this.db.meanings.findFirst({
+      where: { word_id, normalized_value, id: { not: id } },
+    });
+    if (exist) {
+      throw new ConflictException(
+        'Meaning with this value already exists for this word',
+      );
+    }
+  }
+}

@@ -63,7 +63,8 @@ export const ModelName = {
   Property_categories: 'Property_categories',
   Properties: 'Properties',
   Dictionaries: 'Dictionaries',
-  Words: 'Words'
+  Words: 'Words',
+  Meanings: 'Meanings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -223,6 +224,20 @@ export const WordsScalarFieldEnum = {
 } as const
 
 export type WordsScalarFieldEnum = (typeof WordsScalarFieldEnum)[keyof typeof WordsScalarFieldEnum]
+
+
+export const MeaningsScalarFieldEnum = {
+  id: 'id',
+  word_id: 'word_id',
+  short_value: 'short_value',
+  value: 'value',
+  normalized_value: 'normalized_value',
+  notes: 'notes',
+  cefr_level: 'cefr_level',
+  position: 'position'
+} as const
+
+export type MeaningsScalarFieldEnum = (typeof MeaningsScalarFieldEnum)[keyof typeof MeaningsScalarFieldEnum]
 
 
 export const SortOrder = {

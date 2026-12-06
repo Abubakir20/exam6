@@ -104,3 +104,8 @@ export type Dictionaries = Prisma.DictionariesModel
  * 
  */
 export type Words = Prisma.WordsModel
+/**
+ * Model Meanings
+ * 
+ */
+export type Meanings = Prisma.MeaningsModel

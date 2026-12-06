@@ -13,6 +13,15 @@ enum Gender {
   FEMALE
 }
 
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
 model Roles {
   id              Int                @id @default(autoincrement())
   title           String             @unique
@@ -154,6 +163,19 @@ model Words {
   normalized_value  String
   dictionary        Dictionaries   @relation(fields: [dictionary_id], references: [id])
   partOfSpeech      Part_of_speech @relation(fields: [part_of_speech_id], references: [id])
+  meanings          Meanings[]
 
   @@index([dictionary_id, normalized_value])
+}
+
+model Meanings {
+  id               Int        @id @default(autoincrement())
+  word_id          Int
+  short_value      String?
+  value            String
+  normalized_value String?
+  notes            String?
+  cefr_level       CefrLevel?
+  position         Int        @default(1)
+  word             Words      @relation(fields: [word_id], references: [id])
 }
