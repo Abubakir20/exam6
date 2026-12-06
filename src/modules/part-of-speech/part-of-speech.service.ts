@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -76,6 +77,17 @@ export class PartOfSpeechService {
       if (!language) {
         throw new NotFoundException('Language not found');
       }
+
+      if (language_id !== partOfSpeech.language_id) {
+        const words = await this.db.words.count({
+          where: { part_of_speech_id: id },
+        });
+        if (words) {
+          throw new BadRequestException(
+            'Language cannot be changed while part of speech has words',
+          );
+        }
+      }
     }
 
     if (title || language_id) {
@@ -103,6 +115,13 @@ export class PartOfSpeechService {
 
   async delete(id: number) {
     await this.getById(id);
+
+    const words = await this.db.words.count({
+      where: { part_of_speech_id: id },
+    });
+    if (words) {
+      throw new BadRequestException('Part of speech is being used');
+    }
 
     await this.db.part_of_speech.delete({ where: { id } });
 

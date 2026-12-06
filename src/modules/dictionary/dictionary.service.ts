@@ -85,6 +85,15 @@ export class DictionaryService {
       await this.checkLanguages(sourceId, targetId);
     }
 
+    if (
+      sourceId !== dictionary.source_language_id &&
+      dictionary.word_count > 0
+    ) {
+      throw new BadRequestException(
+        'Source language cannot be changed while dictionary has words',
+      );
+    }
+
     if (title || source_language_id || target_language_id) {
       await this.checkExists(title ?? dictionary.title, sourceId, targetId, id);
     }
@@ -104,7 +113,16 @@ export class DictionaryService {
   }
 
   async delete(id: number) {
-    await this.getById(id);
+    const dictionary = await this.db.dictionaries.findUnique({
+      where: { id },
+      include: { _count: { select: { words: true } } },
+    });
+    if (!dictionary) {
+      throw new NotFoundException('Dictionary not found');
+    }
+    if (dictionary._count.words) {
+      throw new BadRequestException('Dictionary is being used');
+    }
 
     await this.db.dictionaries.delete({ where: { id } });
 

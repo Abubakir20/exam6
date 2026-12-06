@@ -408,7 +408,8 @@ export const ModelName = {
   Part_of_speech: 'Part_of_speech',
   Property_categories: 'Property_categories',
   Properties: 'Properties',
-  Dictionaries: 'Dictionaries'
+  Dictionaries: 'Dictionaries',
+  Words: 'Words'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Words: {
+      payload: Prisma.$WordsPayload<ExtArgs>
+      fields: Prisma.WordsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        findFirst: {
+          args: Prisma.WordsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        findMany: {
+          args: Prisma.WordsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>[]
+        }
+        create: {
+          args: Prisma.WordsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        createMany: {
+          args: Prisma.WordsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>[]
+        }
+        delete: {
+          args: Prisma.WordsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        update: {
+          args: Prisma.WordsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        deleteMany: {
+          args: Prisma.WordsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>[]
+        }
+        upsert: {
+          args: Prisma.WordsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordsPayload>
+        }
+        aggregate: {
+          args: Prisma.WordsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWords>
+        }
+        groupBy: {
+          args: Prisma.WordsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1485,6 +1560,17 @@ export const DictionariesScalarFieldEnum = {
 } as const
 
 export type DictionariesScalarFieldEnum = (typeof DictionariesScalarFieldEnum)[keyof typeof DictionariesScalarFieldEnum]
+
+
+export const WordsScalarFieldEnum = {
+  id: 'id',
+  dictionary_id: 'dictionary_id',
+  part_of_speech_id: 'part_of_speech_id',
+  value: 'value',
+  normalized_value: 'normalized_value'
+} as const
+
+export type WordsScalarFieldEnum = (typeof WordsScalarFieldEnum)[keyof typeof WordsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1756,6 +1842,7 @@ export type GlobalOmitConfig = {
   property_categories?: Prisma.Property_categoriesOmit
   properties?: Prisma.PropertiesOmit
   dictionaries?: Prisma.DictionariesOmit
+  words?: Prisma.WordsOmit
 }
 
 /* Types for Logging */

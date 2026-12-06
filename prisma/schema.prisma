@@ -110,6 +110,7 @@ model Part_of_speech {
   description String
   position    Int       @default(1)
   languages   Languages @relation(fields: [language_id], references: [id])
+  words       Words[]
 }
 
 model Property_categories {
@@ -142,4 +143,17 @@ model Dictionaries {
   is_active          Boolean   @default(true)
   sourceLanguage     Languages @relation("SourceLanguage", fields: [source_language_id], references: [id])
   targetLanguage     Languages @relation("TargetLanguage", fields: [target_language_id], references: [id])
+  words              Words[]
+}
+
+model Words {
+  id                Int            @id @default(autoincrement())
+  dictionary_id     Int
+  part_of_speech_id Int
+  value             String
+  normalized_value  String
+  dictionary        Dictionaries   @relation(fields: [dictionary_id], references: [id])
+  partOfSpeech      Part_of_speech @relation(fields: [part_of_speech_id], references: [id])
+
+  @@index([dictionary_id, normalized_value])
 }

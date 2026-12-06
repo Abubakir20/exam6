@@ -11,6 +11,7 @@ import { PartOfSpeechModule } from './modules/part-of-speech/part-of-speech.modu
 import { PropertyCategoryModule } from './modules/property-category/property-category.module';
 import { PropertyModule } from './modules/property/property.module';
 import { DictionaryModule } from './modules/dictionary/dictionary.module';
+import { WordModule } from './modules/word/word.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -27,6 +28,7 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     PropertyCategoryModule,
     PropertyModule,
     DictionaryModule,
+    WordModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

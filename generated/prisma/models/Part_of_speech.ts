@@ -233,6 +233,7 @@ export type Part_of_speechWhereInput = {
   description?: Prisma.StringFilter<"Part_of_speech"> | string
   position?: Prisma.IntFilter<"Part_of_speech"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  words?: Prisma.WordsListRelationFilter
 }
 
 export type Part_of_speechOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type Part_of_speechOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   position?: Prisma.SortOrder
   languages?: Prisma.LanguagesOrderByWithRelationInput
+  words?: Prisma.WordsOrderByRelationAggregateInput
 }
 
 export type Part_of_speechWhereUniqueInput = Prisma.AtLeast<{
@@ -256,6 +258,7 @@ export type Part_of_speechWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Part_of_speech"> | string
   position?: Prisma.IntFilter<"Part_of_speech"> | number
   languages?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
+  words?: Prisma.WordsListRelationFilter
 }, "id">
 
 export type Part_of_speechOrderByWithAggregationInput = {
@@ -290,6 +293,7 @@ export type Part_of_speechCreateInput = {
   description: string
   position?: number
   languages: Prisma.LanguagesCreateNestedOneWithoutPartOfSpeechesInput
+  words?: Prisma.WordsCreateNestedManyWithoutPartOfSpeechInput
 }
 
 export type Part_of_speechUncheckedCreateInput = {
@@ -299,6 +303,7 @@ export type Part_of_speechUncheckedCreateInput = {
   short_title: string
   description: string
   position?: number
+  words?: Prisma.WordsUncheckedCreateNestedManyWithoutPartOfSpeechInput
 }
 
 export type Part_of_speechUpdateInput = {
@@ -307,6 +312,7 @@ export type Part_of_speechUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   languages?: Prisma.LanguagesUpdateOneRequiredWithoutPartOfSpeechesNestedInput
+  words?: Prisma.WordsUpdateManyWithoutPartOfSpeechNestedInput
 }
 
 export type Part_of_speechUncheckedUpdateInput = {
@@ -316,6 +322,7 @@ export type Part_of_speechUncheckedUpdateInput = {
   short_title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  words?: Prisma.WordsUncheckedUpdateManyWithoutPartOfSpeechNestedInput
 }
 
 export type Part_of_speechCreateManyInput = {
@@ -392,6 +399,11 @@ export type Part_of_speechSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type Part_of_speechScalarRelationFilter = {
+  is?: Prisma.Part_of_speechWhereInput
+  isNot?: Prisma.Part_of_speechWhereInput
+}
+
 export type Part_of_speechCreateNestedManyWithoutLanguagesInput = {
   create?: Prisma.XOR<Prisma.Part_of_speechCreateWithoutLanguagesInput, Prisma.Part_of_speechUncheckedCreateWithoutLanguagesInput> | Prisma.Part_of_speechCreateWithoutLanguagesInput[] | Prisma.Part_of_speechUncheckedCreateWithoutLanguagesInput[]
   connectOrCreate?: Prisma.Part_of_speechCreateOrConnectWithoutLanguagesInput | Prisma.Part_of_speechCreateOrConnectWithoutLanguagesInput[]
@@ -434,11 +446,26 @@ export type Part_of_speechUncheckedUpdateManyWithoutLanguagesNestedInput = {
   deleteMany?: Prisma.Part_of_speechScalarWhereInput | Prisma.Part_of_speechScalarWhereInput[]
 }
 
+export type Part_of_speechCreateNestedOneWithoutWordsInput = {
+  create?: Prisma.XOR<Prisma.Part_of_speechCreateWithoutWordsInput, Prisma.Part_of_speechUncheckedCreateWithoutWordsInput>
+  connectOrCreate?: Prisma.Part_of_speechCreateOrConnectWithoutWordsInput
+  connect?: Prisma.Part_of_speechWhereUniqueInput
+}
+
+export type Part_of_speechUpdateOneRequiredWithoutWordsNestedInput = {
+  create?: Prisma.XOR<Prisma.Part_of_speechCreateWithoutWordsInput, Prisma.Part_of_speechUncheckedCreateWithoutWordsInput>
+  connectOrCreate?: Prisma.Part_of_speechCreateOrConnectWithoutWordsInput
+  upsert?: Prisma.Part_of_speechUpsertWithoutWordsInput
+  connect?: Prisma.Part_of_speechWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.Part_of_speechUpdateToOneWithWhereWithoutWordsInput, Prisma.Part_of_speechUpdateWithoutWordsInput>, Prisma.Part_of_speechUncheckedUpdateWithoutWordsInput>
+}
+
 export type Part_of_speechCreateWithoutLanguagesInput = {
   title: string
   short_title: string
   description: string
   position?: number
+  words?: Prisma.WordsCreateNestedManyWithoutPartOfSpeechInput
 }
 
 export type Part_of_speechUncheckedCreateWithoutLanguagesInput = {
@@ -447,6 +474,7 @@ export type Part_of_speechUncheckedCreateWithoutLanguagesInput = {
   short_title: string
   description: string
   position?: number
+  words?: Prisma.WordsUncheckedCreateNestedManyWithoutPartOfSpeechInput
 }
 
 export type Part_of_speechCreateOrConnectWithoutLanguagesInput = {
@@ -487,6 +515,56 @@ export type Part_of_speechScalarWhereInput = {
   position?: Prisma.IntFilter<"Part_of_speech"> | number
 }
 
+export type Part_of_speechCreateWithoutWordsInput = {
+  title: string
+  short_title: string
+  description: string
+  position?: number
+  languages: Prisma.LanguagesCreateNestedOneWithoutPartOfSpeechesInput
+}
+
+export type Part_of_speechUncheckedCreateWithoutWordsInput = {
+  id?: number
+  language_id: number
+  title: string
+  short_title: string
+  description: string
+  position?: number
+}
+
+export type Part_of_speechCreateOrConnectWithoutWordsInput = {
+  where: Prisma.Part_of_speechWhereUniqueInput
+  create: Prisma.XOR<Prisma.Part_of_speechCreateWithoutWordsInput, Prisma.Part_of_speechUncheckedCreateWithoutWordsInput>
+}
+
+export type Part_of_speechUpsertWithoutWordsInput = {
+  update: Prisma.XOR<Prisma.Part_of_speechUpdateWithoutWordsInput, Prisma.Part_of_speechUncheckedUpdateWithoutWordsInput>
+  create: Prisma.XOR<Prisma.Part_of_speechCreateWithoutWordsInput, Prisma.Part_of_speechUncheckedCreateWithoutWordsInput>
+  where?: Prisma.Part_of_speechWhereInput
+}
+
+export type Part_of_speechUpdateToOneWithWhereWithoutWordsInput = {
+  where?: Prisma.Part_of_speechWhereInput
+  data: Prisma.XOR<Prisma.Part_of_speechUpdateWithoutWordsInput, Prisma.Part_of_speechUncheckedUpdateWithoutWordsInput>
+}
+
+export type Part_of_speechUpdateWithoutWordsInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  short_title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  languages?: Prisma.LanguagesUpdateOneRequiredWithoutPartOfSpeechesNestedInput
+}
+
+export type Part_of_speechUncheckedUpdateWithoutWordsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  language_id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  short_title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type Part_of_speechCreateManyLanguagesInput = {
   id?: number
   title: string
@@ -500,6 +578,7 @@ export type Part_of_speechUpdateWithoutLanguagesInput = {
   short_title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  words?: Prisma.WordsUpdateManyWithoutPartOfSpeechNestedInput
 }
 
 export type Part_of_speechUncheckedUpdateWithoutLanguagesInput = {
@@ -508,6 +587,7 @@ export type Part_of_speechUncheckedUpdateWithoutLanguagesInput = {
   short_title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  words?: Prisma.WordsUncheckedUpdateManyWithoutPartOfSpeechNestedInput
 }
 
 export type Part_of_speechUncheckedUpdateManyWithoutLanguagesInput = {
@@ -519,6 +599,35 @@ export type Part_of_speechUncheckedUpdateManyWithoutLanguagesInput = {
 }
 
 
+/**
+ * Count Type Part_of_speechCountOutputType
+ */
+
+export type Part_of_speechCountOutputType = {
+  words: number
+}
+
+export type Part_of_speechCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  words?: boolean | Part_of_speechCountOutputTypeCountWordsArgs
+}
+
+/**
+ * Part_of_speechCountOutputType without action
+ */
+export type Part_of_speechCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Part_of_speechCountOutputType
+   */
+  select?: Prisma.Part_of_speechCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Part_of_speechCountOutputType without action
+ */
+export type Part_of_speechCountOutputTypeCountWordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WordsWhereInput
+}
+
 
 export type Part_of_speechSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -528,6 +637,8 @@ export type Part_of_speechSelect<ExtArgs extends runtime.Types.Extensions.Intern
   description?: boolean
   position?: boolean
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  words?: boolean | Prisma.Part_of_speech$wordsArgs<ExtArgs>
+  _count?: boolean | Prisma.Part_of_speechCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["part_of_speech"]>
 
 export type Part_of_speechSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -562,6 +673,8 @@ export type Part_of_speechSelectScalar = {
 export type Part_of_speechOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "language_id" | "title" | "short_title" | "description" | "position", ExtArgs["result"]["part_of_speech"]>
 export type Part_of_speechInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
+  words?: boolean | Prisma.Part_of_speech$wordsArgs<ExtArgs>
+  _count?: boolean | Prisma.Part_of_speechCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type Part_of_speechIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   languages?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
@@ -574,6 +687,7 @@ export type $Part_of_speechPayload<ExtArgs extends runtime.Types.Extensions.Inte
   name: "Part_of_speech"
   objects: {
     languages: Prisma.$LanguagesPayload<ExtArgs>
+    words: Prisma.$WordsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -977,6 +1091,7 @@ readonly fields: Part_of_speechFieldRefs;
 export interface Prisma__Part_of_speechClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   languages<T extends Prisma.LanguagesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LanguagesDefaultArgs<ExtArgs>>): Prisma.Prisma__LanguagesClient<runtime.Types.Result.GetResult<Prisma.$LanguagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  words<T extends Prisma.Part_of_speech$wordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Part_of_speech$wordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1410,6 +1525,30 @@ export type Part_of_speechDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Part_of_speeches to delete.
    */
   limit?: number
+}
+
+/**
+ * Part_of_speech.words
+ */
+export type Part_of_speech$wordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Words
+   */
+  select?: Prisma.WordsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Words
+   */
+  omit?: Prisma.WordsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WordsInclude<ExtArgs> | null
+  where?: Prisma.WordsWhereInput
+  orderBy?: Prisma.WordsOrderByWithRelationInput | Prisma.WordsOrderByWithRelationInput[]
+  cursor?: Prisma.WordsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WordsScalarFieldEnum | Prisma.WordsScalarFieldEnum[]
 }
 
 /**

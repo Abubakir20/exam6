@@ -77,3 +77,8 @@ export type Properties = Prisma.PropertiesModel
  * 
  */
 export type Dictionaries = Prisma.DictionariesModel
+/**
+ * Model Words
+ * 
+ */
+export type Words = Prisma.WordsModel

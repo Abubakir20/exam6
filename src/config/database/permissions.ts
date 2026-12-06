@@ -50,4 +50,10 @@ export const permissions = [
   { resource: 'dictionary', action: 'get' },
   { resource: 'dictionary', action: 'update' },
   { resource: 'dictionary', action: 'delete' },
+
+  { resource: 'word', action: 'create' },
+  { resource: 'word', action: 'get-all' },
+  { resource: 'word', action: 'get' },
+  { resource: 'word', action: 'update' },
+  { resource: 'word', action: 'delete' },
 ];
