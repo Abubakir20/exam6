@@ -26,4 +26,16 @@ export const permissions = [
   { resource: 'language', action: 'get' },
   { resource: 'language', action: 'update' },
   { resource: 'language', action: 'delete' },
+
+  { resource: 'part-of-speech', action: 'create' },
+  { resource: 'part-of-speech', action: 'get-all' },
+  { resource: 'part-of-speech', action: 'get' },
+  { resource: 'part-of-speech', action: 'update' },
+  { resource: 'part-of-speech', action: 'delete' },
+
+  { resource: 'property-category', action: 'create' },
+  { resource: 'property-category', action: 'get-all' },
+  { resource: 'property-category', action: 'get' },
+  { resource: 'property-category', action: 'update' },
+  { resource: 'property-category', action: 'delete' },
 ];

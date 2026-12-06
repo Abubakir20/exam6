@@ -7,6 +7,8 @@ import { UserModule } from './modules/user/user.module';
 import { RoleModule } from './modules/role/role.module';
 import { PermissionModule } from './modules/permission/permission.module';
 import { LanguageModule } from './modules/language/language.module';
+import { PartOfSpeechModule } from './modules/part-of-speech/part-of-speech.module';
+import { PropertyCategoryModule } from './modules/property-category/property-category.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -19,6 +21,8 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     RoleModule,
     PermissionModule,
     LanguageModule,
+    PartOfSpeechModule,
+    PropertyCategoryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },
