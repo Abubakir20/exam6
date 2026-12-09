@@ -103,6 +103,13 @@ export class PropertyService {
   async delete(id: number) {
     await this.getById(id);
 
+    const used = await this.db.meaning_properties.count({
+      where: { property_id: id },
+    });
+    if (used) {
+      throw new BadRequestException('Property is being used');
+    }
+
     await this.db.properties.delete({ where: { id } });
 
     return successRes({ message: 'Property deleted successfully' }, 204);

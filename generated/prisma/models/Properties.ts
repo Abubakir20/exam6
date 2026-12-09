@@ -225,6 +225,7 @@ export type PropertiesWhereInput = {
   description?: Prisma.StringNullableFilter<"Properties"> | string | null
   position?: Prisma.IntFilter<"Properties"> | number
   category?: Prisma.XOR<Prisma.Property_categoriesScalarRelationFilter, Prisma.Property_categoriesWhereInput>
+  meaningProperties?: Prisma.Meaning_propertiesListRelationFilter
 }
 
 export type PropertiesOrderByWithRelationInput = {
@@ -234,6 +235,7 @@ export type PropertiesOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   category?: Prisma.Property_categoriesOrderByWithRelationInput
+  meaningProperties?: Prisma.Meaning_propertiesOrderByRelationAggregateInput
 }
 
 export type PropertiesWhereUniqueInput = Prisma.AtLeast<{
@@ -246,6 +248,7 @@ export type PropertiesWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Properties"> | string | null
   position?: Prisma.IntFilter<"Properties"> | number
   category?: Prisma.XOR<Prisma.Property_categoriesScalarRelationFilter, Prisma.Property_categoriesWhereInput>
+  meaningProperties?: Prisma.Meaning_propertiesListRelationFilter
 }, "id">
 
 export type PropertiesOrderByWithAggregationInput = {
@@ -277,6 +280,7 @@ export type PropertiesCreateInput = {
   description?: string | null
   position?: number
   category: Prisma.Property_categoriesCreateNestedOneWithoutPropertiesInput
+  meaningProperties?: Prisma.Meaning_propertiesCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertiesUncheckedCreateInput = {
@@ -285,6 +289,7 @@ export type PropertiesUncheckedCreateInput = {
   value: string
   description?: string | null
   position?: number
+  meaningProperties?: Prisma.Meaning_propertiesUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertiesUpdateInput = {
@@ -292,6 +297,7 @@ export type PropertiesUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.Property_categoriesUpdateOneRequiredWithoutPropertiesNestedInput
+  meaningProperties?: Prisma.Meaning_propertiesUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertiesUncheckedUpdateInput = {
@@ -300,6 +306,7 @@ export type PropertiesUncheckedUpdateInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  meaningProperties?: Prisma.Meaning_propertiesUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertiesCreateManyInput = {
@@ -370,6 +377,11 @@ export type PropertiesSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type PropertiesScalarRelationFilter = {
+  is?: Prisma.PropertiesWhereInput
+  isNot?: Prisma.PropertiesWhereInput
+}
+
 export type PropertiesCreateNestedManyWithoutCategoryInput = {
   create?: Prisma.XOR<Prisma.PropertiesCreateWithoutCategoryInput, Prisma.PropertiesUncheckedCreateWithoutCategoryInput> | Prisma.PropertiesCreateWithoutCategoryInput[] | Prisma.PropertiesUncheckedCreateWithoutCategoryInput[]
   connectOrCreate?: Prisma.PropertiesCreateOrConnectWithoutCategoryInput | Prisma.PropertiesCreateOrConnectWithoutCategoryInput[]
@@ -412,10 +424,25 @@ export type PropertiesUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.PropertiesScalarWhereInput | Prisma.PropertiesScalarWhereInput[]
 }
 
+export type PropertiesCreateNestedOneWithoutMeaningPropertiesInput = {
+  create?: Prisma.XOR<Prisma.PropertiesCreateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedCreateWithoutMeaningPropertiesInput>
+  connectOrCreate?: Prisma.PropertiesCreateOrConnectWithoutMeaningPropertiesInput
+  connect?: Prisma.PropertiesWhereUniqueInput
+}
+
+export type PropertiesUpdateOneRequiredWithoutMeaningPropertiesNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertiesCreateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedCreateWithoutMeaningPropertiesInput>
+  connectOrCreate?: Prisma.PropertiesCreateOrConnectWithoutMeaningPropertiesInput
+  upsert?: Prisma.PropertiesUpsertWithoutMeaningPropertiesInput
+  connect?: Prisma.PropertiesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PropertiesUpdateToOneWithWhereWithoutMeaningPropertiesInput, Prisma.PropertiesUpdateWithoutMeaningPropertiesInput>, Prisma.PropertiesUncheckedUpdateWithoutMeaningPropertiesInput>
+}
+
 export type PropertiesCreateWithoutCategoryInput = {
   value: string
   description?: string | null
   position?: number
+  meaningProperties?: Prisma.Meaning_propertiesCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertiesUncheckedCreateWithoutCategoryInput = {
@@ -423,6 +450,7 @@ export type PropertiesUncheckedCreateWithoutCategoryInput = {
   value: string
   description?: string | null
   position?: number
+  meaningProperties?: Prisma.Meaning_propertiesUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertiesCreateOrConnectWithoutCategoryInput = {
@@ -462,6 +490,52 @@ export type PropertiesScalarWhereInput = {
   position?: Prisma.IntFilter<"Properties"> | number
 }
 
+export type PropertiesCreateWithoutMeaningPropertiesInput = {
+  value: string
+  description?: string | null
+  position?: number
+  category: Prisma.Property_categoriesCreateNestedOneWithoutPropertiesInput
+}
+
+export type PropertiesUncheckedCreateWithoutMeaningPropertiesInput = {
+  id?: number
+  category_id: number
+  value: string
+  description?: string | null
+  position?: number
+}
+
+export type PropertiesCreateOrConnectWithoutMeaningPropertiesInput = {
+  where: Prisma.PropertiesWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertiesCreateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedCreateWithoutMeaningPropertiesInput>
+}
+
+export type PropertiesUpsertWithoutMeaningPropertiesInput = {
+  update: Prisma.XOR<Prisma.PropertiesUpdateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedUpdateWithoutMeaningPropertiesInput>
+  create: Prisma.XOR<Prisma.PropertiesCreateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedCreateWithoutMeaningPropertiesInput>
+  where?: Prisma.PropertiesWhereInput
+}
+
+export type PropertiesUpdateToOneWithWhereWithoutMeaningPropertiesInput = {
+  where?: Prisma.PropertiesWhereInput
+  data: Prisma.XOR<Prisma.PropertiesUpdateWithoutMeaningPropertiesInput, Prisma.PropertiesUncheckedUpdateWithoutMeaningPropertiesInput>
+}
+
+export type PropertiesUpdateWithoutMeaningPropertiesInput = {
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  category?: Prisma.Property_categoriesUpdateOneRequiredWithoutPropertiesNestedInput
+}
+
+export type PropertiesUncheckedUpdateWithoutMeaningPropertiesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  category_id?: Prisma.IntFieldUpdateOperationsInput | number
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type PropertiesCreateManyCategoryInput = {
   id?: number
   value: string
@@ -473,6 +547,7 @@ export type PropertiesUpdateWithoutCategoryInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  meaningProperties?: Prisma.Meaning_propertiesUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertiesUncheckedUpdateWithoutCategoryInput = {
@@ -480,6 +555,7 @@ export type PropertiesUncheckedUpdateWithoutCategoryInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  meaningProperties?: Prisma.Meaning_propertiesUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertiesUncheckedUpdateManyWithoutCategoryInput = {
@@ -490,6 +566,35 @@ export type PropertiesUncheckedUpdateManyWithoutCategoryInput = {
 }
 
 
+/**
+ * Count Type PropertiesCountOutputType
+ */
+
+export type PropertiesCountOutputType = {
+  meaningProperties: number
+}
+
+export type PropertiesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  meaningProperties?: boolean | PropertiesCountOutputTypeCountMeaningPropertiesArgs
+}
+
+/**
+ * PropertiesCountOutputType without action
+ */
+export type PropertiesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertiesCountOutputType
+   */
+  select?: Prisma.PropertiesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PropertiesCountOutputType without action
+ */
+export type PropertiesCountOutputTypeCountMeaningPropertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.Meaning_propertiesWhereInput
+}
+
 
 export type PropertiesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -498,6 +603,8 @@ export type PropertiesSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   description?: boolean
   position?: boolean
   category?: boolean | Prisma.Property_categoriesDefaultArgs<ExtArgs>
+  meaningProperties?: boolean | Prisma.Properties$meaningPropertiesArgs<ExtArgs>
+  _count?: boolean | Prisma.PropertiesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["properties"]>
 
 export type PropertiesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -529,6 +636,8 @@ export type PropertiesSelectScalar = {
 export type PropertiesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "category_id" | "value" | "description" | "position", ExtArgs["result"]["properties"]>
 export type PropertiesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.Property_categoriesDefaultArgs<ExtArgs>
+  meaningProperties?: boolean | Prisma.Properties$meaningPropertiesArgs<ExtArgs>
+  _count?: boolean | Prisma.PropertiesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PropertiesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.Property_categoriesDefaultArgs<ExtArgs>
@@ -541,6 +650,7 @@ export type $PropertiesPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "Properties"
   objects: {
     category: Prisma.$Property_categoriesPayload<ExtArgs>
+    meaningProperties: Prisma.$Meaning_propertiesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -943,6 +1053,7 @@ readonly fields: PropertiesFieldRefs;
 export interface Prisma__PropertiesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.Property_categoriesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property_categoriesDefaultArgs<ExtArgs>>): Prisma.Prisma__Property_categoriesClient<runtime.Types.Result.GetResult<Prisma.$Property_categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  meaningProperties<T extends Prisma.Properties$meaningPropertiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Properties$meaningPropertiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Meaning_propertiesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1375,6 +1486,30 @@ export type PropertiesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Properties to delete.
    */
   limit?: number
+}
+
+/**
+ * Properties.meaningProperties
+ */
+export type Properties$meaningPropertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Meaning_properties
+   */
+  select?: Prisma.Meaning_propertiesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Meaning_properties
+   */
+  omit?: Prisma.Meaning_propertiesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.Meaning_propertiesInclude<ExtArgs> | null
+  where?: Prisma.Meaning_propertiesWhereInput
+  orderBy?: Prisma.Meaning_propertiesOrderByWithRelationInput | Prisma.Meaning_propertiesOrderByWithRelationInput[]
+  cursor?: Prisma.Meaning_propertiesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Meaning_propertiesScalarFieldEnum | Prisma.Meaning_propertiesScalarFieldEnum[]
 }
 
 /**

@@ -88,6 +88,11 @@ export type Words = Prisma.WordsModel
  */
 export type Meanings = Prisma.MeaningsModel
 /**
+ * Model Meaning_properties
+ * 
+ */
+export type Meaning_properties = Prisma.Meaning_propertiesModel
+/**
  * Model Examples
  * 
  */

@@ -29,6 +29,12 @@ export class WordController {
         return this.wordService.getAll(dictionary_id, part_of_speech_id, search);
     }
 
+    @Get(':id/details')
+    @Requires('word:get')
+    getDetails(@Param('id', ParseIntPipe) id: number) {
+        return this.wordService.getDetails(id);
+    }
+
     @Get(':id')
     @Requires('word:get')
     getById(@Param('id', ParseIntPipe) id: number) {

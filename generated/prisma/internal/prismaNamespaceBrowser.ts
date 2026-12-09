@@ -65,6 +65,7 @@ export const ModelName = {
   Dictionaries: 'Dictionaries',
   Words: 'Words',
   Meanings: 'Meanings',
+  Meaning_properties: 'Meaning_properties',
   Examples: 'Examples',
   Pronunciations: 'Pronunciations'
 } as const
@@ -240,6 +241,14 @@ export const MeaningsScalarFieldEnum = {
 } as const
 
 export type MeaningsScalarFieldEnum = (typeof MeaningsScalarFieldEnum)[keyof typeof MeaningsScalarFieldEnum]
+
+
+export const Meaning_propertiesScalarFieldEnum = {
+  meaning_id: 'meaning_id',
+  property_id: 'property_id'
+} as const
+
+export type Meaning_propertiesScalarFieldEnum = (typeof Meaning_propertiesScalarFieldEnum)[keyof typeof Meaning_propertiesScalarFieldEnum]
 
 
 export const ExamplesScalarFieldEnum = {

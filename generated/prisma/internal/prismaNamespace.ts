@@ -411,6 +411,7 @@ export const ModelName = {
   Dictionaries: 'Dictionaries',
   Words: 'Words',
   Meanings: 'Meanings',
+  Meaning_properties: 'Meaning_properties',
   Examples: 'Examples',
   Pronunciations: 'Pronunciations'
 } as const
@@ -428,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings" | "examples" | "pronunciations"
+    modelProps: "roles" | "user" | "userRoles" | "permissions" | "user_permissions" | "role_permissions" | "languages" | "pronuncation_categoies" | "part_of_speech" | "property_categories" | "properties" | "dictionaries" | "words" | "meanings" | "meaning_properties" | "examples" | "pronunciations"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1468,6 +1469,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Meaning_properties: {
+      payload: Prisma.$Meaning_propertiesPayload<ExtArgs>
+      fields: Prisma.Meaning_propertiesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.Meaning_propertiesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.Meaning_propertiesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        findFirst: {
+          args: Prisma.Meaning_propertiesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.Meaning_propertiesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        findMany: {
+          args: Prisma.Meaning_propertiesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>[]
+        }
+        create: {
+          args: Prisma.Meaning_propertiesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        createMany: {
+          args: Prisma.Meaning_propertiesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.Meaning_propertiesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>[]
+        }
+        delete: {
+          args: Prisma.Meaning_propertiesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        update: {
+          args: Prisma.Meaning_propertiesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        deleteMany: {
+          args: Prisma.Meaning_propertiesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.Meaning_propertiesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.Meaning_propertiesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>[]
+        }
+        upsert: {
+          args: Prisma.Meaning_propertiesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$Meaning_propertiesPayload>
+        }
+        aggregate: {
+          args: Prisma.Meaning_propertiesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMeaning_properties>
+        }
+        groupBy: {
+          args: Prisma.Meaning_propertiesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Meaning_propertiesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.Meaning_propertiesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Meaning_propertiesCountAggregateOutputType> | number
+        }
+      }
+    }
     Examples: {
       payload: Prisma.$ExamplesPayload<ExtArgs>
       fields: Prisma.ExamplesFieldRefs
@@ -1812,6 +1887,14 @@ export const MeaningsScalarFieldEnum = {
 export type MeaningsScalarFieldEnum = (typeof MeaningsScalarFieldEnum)[keyof typeof MeaningsScalarFieldEnum]
 
 
+export const Meaning_propertiesScalarFieldEnum = {
+  meaning_id: 'meaning_id',
+  property_id: 'property_id'
+} as const
+
+export type Meaning_propertiesScalarFieldEnum = (typeof Meaning_propertiesScalarFieldEnum)[keyof typeof Meaning_propertiesScalarFieldEnum]
+
+
 export const ExamplesScalarFieldEnum = {
   id: 'id',
   meaning_id: 'meaning_id',
@@ -2118,6 +2201,7 @@ export type GlobalOmitConfig = {
   dictionaries?: Prisma.DictionariesOmit
   words?: Prisma.WordsOmit
   meanings?: Prisma.MeaningsOmit
+  meaning_properties?: Prisma.Meaning_propertiesOmit
   examples?: Prisma.ExamplesOmit
   pronunciations?: Prisma.PronunciationsOmit
 }

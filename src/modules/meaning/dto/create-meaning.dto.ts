@@ -1,5 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
+  ArrayUnique,
+  IsArray,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -67,4 +69,16 @@ export class CreateMeaningDto {
   @IsInt()
   @IsOptional()
   position?: number;
+
+  @ApiProperty({
+    type: [Number],
+    example: [1, 2],
+    description: 'properties of meaning',
+    required: false,
+  })
+  @ArrayUnique()
+  @IsInt({ each: true })
+  @IsArray()
+  @IsOptional()
+  property_ids?: number[];
 }

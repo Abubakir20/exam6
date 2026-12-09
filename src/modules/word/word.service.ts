@@ -53,9 +53,46 @@ export class WordService {
             ? { normalized_value: { startsWith: normalized } }
             : {}),
         },
+        include: {
+          partOfSpeech: true,
+          meanings: { orderBy: { position: 'asc' } },
+          pronunciations: {
+            take: 1,
+            orderBy: { category: { position: 'asc' } },
+          },
+        },
         orderBy: { normalized_value: 'asc' },
       }),
     );
+  }
+
+  async getDetails(id: number) {
+    const word = await this.db.words.findUnique({
+      where: { id },
+      include: {
+        dictionary: {
+          include: { sourceLanguage: true, targetLanguage: true },
+        },
+        partOfSpeech: true,
+        pronunciations: {
+          include: { category: true },
+          orderBy: { category: { position: 'asc' } },
+        },
+        meanings: {
+          orderBy: { position: 'asc' },
+          include: {
+            examples: { orderBy: { id: 'asc' } },
+            meaningProperties: {
+              include: { property: { include: { category: true } } },
+            },
+          },
+        },
+      },
+    });
+    if (!word) {
+      throw new NotFoundException('Word not found');
+    }
+    return successRes(word);
   }
 
   async getById(id: number) {

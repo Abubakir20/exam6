@@ -141,6 +141,8 @@ model Properties {
   description String?
   position    Int                 @default(1)
   category    Property_categories @relation(fields: [category_id], references: [id])
+
+  meaningProperties Meaning_properties[]
 }
 
 model Dictionaries {
@@ -181,6 +183,17 @@ model Meanings {
   position         Int        @default(1)
   word             Words      @relation(fields: [word_id], references: [id])
   examples         Examples[]
+
+  meaningProperties Meaning_properties[]
+}
+
+model Meaning_properties {
+  meaning_id  Int
+  property_id Int
+  meaning     Meanings   @relation(fields: [meaning_id], references: [id], onDelete: Cascade)
+  property    Properties @relation(fields: [property_id], references: [id])
+
+  @@id([meaning_id, property_id])
 }
 
 model Examples {
