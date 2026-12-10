@@ -16,6 +16,9 @@ import { MeaningModule } from './modules/meaning/meaning.module';
 import { ExampleModule } from './modules/example/example.module';
 import { PronunciationCategoryModule } from './modules/pronunciation-category/pronunciation-category.module';
 import { PronunciationModule } from './modules/pronunciation/pronunciation.module';
+import { WordListCategoryModule } from './modules/word-list-category/word-list-category.module';
+import { WordListModule } from './modules/word-list/word-list.module';
+import { WordListItemModule } from './modules/word-list-item/word-list-item.module';
 import { AuthenticationGuard } from './core/guard/authentication.guard';
 import { AuthorizationGuard } from './core/guard/authorization.guard';
 
@@ -37,6 +40,9 @@ import { AuthorizationGuard } from './core/guard/authorization.guard';
     ExampleModule,
     PronunciationCategoryModule,
     PronunciationModule,
+    WordListCategoryModule,
+    WordListModule,
+    WordListItemModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

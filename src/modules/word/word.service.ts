@@ -167,7 +167,10 @@ export class WordService {
   async delete(id: number) {
     const word = await this.db.words.findUnique({
       where: { id },
-      include: { _count: { select: { meanings: true, pronunciations: true } } },
+      include: {
+        _count: { select: { meanings: true, pronunciations: true } },
+        wordListItems: { include: { wordList: true } },
+      },
     });
     if (!word) {
       throw new NotFoundException('Word not found');
@@ -177,6 +180,16 @@ export class WordService {
     }
 
     await this.db.$transaction([
+      ...word.wordListItems.flatMap(({ wordList }) => [
+        this.db.word_lists.update({
+          where: { id: wordList.id },
+          data: { word_count: { decrement: 1 } },
+        }),
+        this.db.word_list_categories.update({
+          where: { id: wordList.category_id },
+          data: { word_count: { decrement: 1 } },
+        }),
+      ]),
       this.db.words.delete({ where: { id } }),
       this.db.dictionaries.update({
         where: { id: word.dictionary_id },

@@ -247,6 +247,7 @@ export type DictionariesWhereInput = {
   sourceLanguage?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
   targetLanguage?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
   words?: Prisma.WordsListRelationFilter
+  wordListCategories?: Prisma.Word_list_categoriesListRelationFilter
 }
 
 export type DictionariesOrderByWithRelationInput = {
@@ -260,6 +261,7 @@ export type DictionariesOrderByWithRelationInput = {
   sourceLanguage?: Prisma.LanguagesOrderByWithRelationInput
   targetLanguage?: Prisma.LanguagesOrderByWithRelationInput
   words?: Prisma.WordsOrderByRelationAggregateInput
+  wordListCategories?: Prisma.Word_list_categoriesOrderByRelationAggregateInput
 }
 
 export type DictionariesWhereUniqueInput = Prisma.AtLeast<{
@@ -276,6 +278,7 @@ export type DictionariesWhereUniqueInput = Prisma.AtLeast<{
   sourceLanguage?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
   targetLanguage?: Prisma.XOR<Prisma.LanguagesScalarRelationFilter, Prisma.LanguagesWhereInput>
   words?: Prisma.WordsListRelationFilter
+  wordListCategories?: Prisma.Word_list_categoriesListRelationFilter
 }, "id">
 
 export type DictionariesOrderByWithAggregationInput = {
@@ -314,6 +317,7 @@ export type DictionariesCreateInput = {
   sourceLanguage: Prisma.LanguagesCreateNestedOneWithoutSourceDictionariesInput
   targetLanguage: Prisma.LanguagesCreateNestedOneWithoutTargetDictionariesInput
   words?: Prisma.WordsCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesUncheckedCreateInput = {
@@ -325,6 +329,7 @@ export type DictionariesUncheckedCreateInput = {
   word_count?: number
   is_active?: boolean
   words?: Prisma.WordsUncheckedCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesUpdateInput = {
@@ -335,6 +340,7 @@ export type DictionariesUpdateInput = {
   sourceLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutSourceDictionariesNestedInput
   targetLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutTargetDictionariesNestedInput
   words?: Prisma.WordsUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateInput = {
@@ -346,6 +352,7 @@ export type DictionariesUncheckedUpdateInput = {
   word_count?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   words?: Prisma.WordsUncheckedUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesCreateManyInput = {
@@ -532,6 +539,20 @@ export type DictionariesUpdateOneRequiredWithoutWordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DictionariesUpdateToOneWithWhereWithoutWordsInput, Prisma.DictionariesUpdateWithoutWordsInput>, Prisma.DictionariesUncheckedUpdateWithoutWordsInput>
 }
 
+export type DictionariesCreateNestedOneWithoutWordListCategoriesInput = {
+  create?: Prisma.XOR<Prisma.DictionariesCreateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedCreateWithoutWordListCategoriesInput>
+  connectOrCreate?: Prisma.DictionariesCreateOrConnectWithoutWordListCategoriesInput
+  connect?: Prisma.DictionariesWhereUniqueInput
+}
+
+export type DictionariesUpdateOneRequiredWithoutWordListCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.DictionariesCreateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedCreateWithoutWordListCategoriesInput>
+  connectOrCreate?: Prisma.DictionariesCreateOrConnectWithoutWordListCategoriesInput
+  upsert?: Prisma.DictionariesUpsertWithoutWordListCategoriesInput
+  connect?: Prisma.DictionariesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DictionariesUpdateToOneWithWhereWithoutWordListCategoriesInput, Prisma.DictionariesUpdateWithoutWordListCategoriesInput>, Prisma.DictionariesUncheckedUpdateWithoutWordListCategoriesInput>
+}
+
 export type DictionariesCreateWithoutSourceLanguageInput = {
   title: string
   description?: string | null
@@ -539,6 +560,7 @@ export type DictionariesCreateWithoutSourceLanguageInput = {
   is_active?: boolean
   targetLanguage: Prisma.LanguagesCreateNestedOneWithoutTargetDictionariesInput
   words?: Prisma.WordsCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesUncheckedCreateWithoutSourceLanguageInput = {
@@ -549,6 +571,7 @@ export type DictionariesUncheckedCreateWithoutSourceLanguageInput = {
   word_count?: number
   is_active?: boolean
   words?: Prisma.WordsUncheckedCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesCreateOrConnectWithoutSourceLanguageInput = {
@@ -568,6 +591,7 @@ export type DictionariesCreateWithoutTargetLanguageInput = {
   is_active?: boolean
   sourceLanguage: Prisma.LanguagesCreateNestedOneWithoutSourceDictionariesInput
   words?: Prisma.WordsCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesUncheckedCreateWithoutTargetLanguageInput = {
@@ -578,6 +602,7 @@ export type DictionariesUncheckedCreateWithoutTargetLanguageInput = {
   word_count?: number
   is_active?: boolean
   words?: Prisma.WordsUncheckedCreateNestedManyWithoutDictionaryInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesCreateOrConnectWithoutTargetLanguageInput = {
@@ -642,6 +667,7 @@ export type DictionariesCreateWithoutWordsInput = {
   is_active?: boolean
   sourceLanguage: Prisma.LanguagesCreateNestedOneWithoutSourceDictionariesInput
   targetLanguage: Prisma.LanguagesCreateNestedOneWithoutTargetDictionariesInput
+  wordListCategories?: Prisma.Word_list_categoriesCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesUncheckedCreateWithoutWordsInput = {
@@ -652,6 +678,7 @@ export type DictionariesUncheckedCreateWithoutWordsInput = {
   target_language_id: number
   word_count?: number
   is_active?: boolean
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedCreateNestedManyWithoutDictionaryInput
 }
 
 export type DictionariesCreateOrConnectWithoutWordsInput = {
@@ -677,6 +704,7 @@ export type DictionariesUpdateWithoutWordsInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutSourceDictionariesNestedInput
   targetLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutTargetDictionariesNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateWithoutWordsInput = {
@@ -687,6 +715,65 @@ export type DictionariesUncheckedUpdateWithoutWordsInput = {
   target_language_id?: Prisma.IntFieldUpdateOperationsInput | number
   word_count?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedUpdateManyWithoutDictionaryNestedInput
+}
+
+export type DictionariesCreateWithoutWordListCategoriesInput = {
+  title: string
+  description?: string | null
+  word_count?: number
+  is_active?: boolean
+  sourceLanguage: Prisma.LanguagesCreateNestedOneWithoutSourceDictionariesInput
+  targetLanguage: Prisma.LanguagesCreateNestedOneWithoutTargetDictionariesInput
+  words?: Prisma.WordsCreateNestedManyWithoutDictionaryInput
+}
+
+export type DictionariesUncheckedCreateWithoutWordListCategoriesInput = {
+  id?: number
+  title: string
+  description?: string | null
+  source_language_id: number
+  target_language_id: number
+  word_count?: number
+  is_active?: boolean
+  words?: Prisma.WordsUncheckedCreateNestedManyWithoutDictionaryInput
+}
+
+export type DictionariesCreateOrConnectWithoutWordListCategoriesInput = {
+  where: Prisma.DictionariesWhereUniqueInput
+  create: Prisma.XOR<Prisma.DictionariesCreateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedCreateWithoutWordListCategoriesInput>
+}
+
+export type DictionariesUpsertWithoutWordListCategoriesInput = {
+  update: Prisma.XOR<Prisma.DictionariesUpdateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedUpdateWithoutWordListCategoriesInput>
+  create: Prisma.XOR<Prisma.DictionariesCreateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedCreateWithoutWordListCategoriesInput>
+  where?: Prisma.DictionariesWhereInput
+}
+
+export type DictionariesUpdateToOneWithWhereWithoutWordListCategoriesInput = {
+  where?: Prisma.DictionariesWhereInput
+  data: Prisma.XOR<Prisma.DictionariesUpdateWithoutWordListCategoriesInput, Prisma.DictionariesUncheckedUpdateWithoutWordListCategoriesInput>
+}
+
+export type DictionariesUpdateWithoutWordListCategoriesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  word_count?: Prisma.IntFieldUpdateOperationsInput | number
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sourceLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutSourceDictionariesNestedInput
+  targetLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutTargetDictionariesNestedInput
+  words?: Prisma.WordsUpdateManyWithoutDictionaryNestedInput
+}
+
+export type DictionariesUncheckedUpdateWithoutWordListCategoriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source_language_id?: Prisma.IntFieldUpdateOperationsInput | number
+  target_language_id?: Prisma.IntFieldUpdateOperationsInput | number
+  word_count?: Prisma.IntFieldUpdateOperationsInput | number
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  words?: Prisma.WordsUncheckedUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesCreateManySourceLanguageInput = {
@@ -714,6 +801,7 @@ export type DictionariesUpdateWithoutSourceLanguageInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutTargetDictionariesNestedInput
   words?: Prisma.WordsUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateWithoutSourceLanguageInput = {
@@ -724,6 +812,7 @@ export type DictionariesUncheckedUpdateWithoutSourceLanguageInput = {
   word_count?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   words?: Prisma.WordsUncheckedUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateManyWithoutSourceLanguageInput = {
@@ -742,6 +831,7 @@ export type DictionariesUpdateWithoutTargetLanguageInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceLanguage?: Prisma.LanguagesUpdateOneRequiredWithoutSourceDictionariesNestedInput
   words?: Prisma.WordsUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateWithoutTargetLanguageInput = {
@@ -752,6 +842,7 @@ export type DictionariesUncheckedUpdateWithoutTargetLanguageInput = {
   word_count?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   words?: Prisma.WordsUncheckedUpdateManyWithoutDictionaryNestedInput
+  wordListCategories?: Prisma.Word_list_categoriesUncheckedUpdateManyWithoutDictionaryNestedInput
 }
 
 export type DictionariesUncheckedUpdateManyWithoutTargetLanguageInput = {
@@ -770,10 +861,12 @@ export type DictionariesUncheckedUpdateManyWithoutTargetLanguageInput = {
 
 export type DictionariesCountOutputType = {
   words: number
+  wordListCategories: number
 }
 
 export type DictionariesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   words?: boolean | DictionariesCountOutputTypeCountWordsArgs
+  wordListCategories?: boolean | DictionariesCountOutputTypeCountWordListCategoriesArgs
 }
 
 /**
@@ -793,6 +886,13 @@ export type DictionariesCountOutputTypeCountWordsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.WordsWhereInput
 }
 
+/**
+ * DictionariesCountOutputType without action
+ */
+export type DictionariesCountOutputTypeCountWordListCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.Word_list_categoriesWhereInput
+}
+
 
 export type DictionariesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -805,6 +905,7 @@ export type DictionariesSelect<ExtArgs extends runtime.Types.Extensions.Internal
   sourceLanguage?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
   targetLanguage?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
   words?: boolean | Prisma.Dictionaries$wordsArgs<ExtArgs>
+  wordListCategories?: boolean | Prisma.Dictionaries$wordListCategoriesArgs<ExtArgs>
   _count?: boolean | Prisma.DictionariesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dictionaries"]>
 
@@ -847,6 +948,7 @@ export type DictionariesInclude<ExtArgs extends runtime.Types.Extensions.Interna
   sourceLanguage?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
   targetLanguage?: boolean | Prisma.LanguagesDefaultArgs<ExtArgs>
   words?: boolean | Prisma.Dictionaries$wordsArgs<ExtArgs>
+  wordListCategories?: boolean | Prisma.Dictionaries$wordListCategoriesArgs<ExtArgs>
   _count?: boolean | Prisma.DictionariesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DictionariesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -864,6 +966,7 @@ export type $DictionariesPayload<ExtArgs extends runtime.Types.Extensions.Intern
     sourceLanguage: Prisma.$LanguagesPayload<ExtArgs>
     targetLanguage: Prisma.$LanguagesPayload<ExtArgs>
     words: Prisma.$WordsPayload<ExtArgs>[]
+    wordListCategories: Prisma.$Word_list_categoriesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1270,6 +1373,7 @@ export interface Prisma__DictionariesClient<T, Null = never, ExtArgs extends run
   sourceLanguage<T extends Prisma.LanguagesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LanguagesDefaultArgs<ExtArgs>>): Prisma.Prisma__LanguagesClient<runtime.Types.Result.GetResult<Prisma.$LanguagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   targetLanguage<T extends Prisma.LanguagesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LanguagesDefaultArgs<ExtArgs>>): Prisma.Prisma__LanguagesClient<runtime.Types.Result.GetResult<Prisma.$LanguagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   words<T extends Prisma.Dictionaries$wordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dictionaries$wordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wordListCategories<T extends Prisma.Dictionaries$wordListCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dictionaries$wordListCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Word_list_categoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1728,6 +1832,30 @@ export type Dictionaries$wordsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.WordsScalarFieldEnum | Prisma.WordsScalarFieldEnum[]
+}
+
+/**
+ * Dictionaries.wordListCategories
+ */
+export type Dictionaries$wordListCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Word_list_categories
+   */
+  select?: Prisma.Word_list_categoriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Word_list_categories
+   */
+  omit?: Prisma.Word_list_categoriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.Word_list_categoriesInclude<ExtArgs> | null
+  where?: Prisma.Word_list_categoriesWhereInput
+  orderBy?: Prisma.Word_list_categoriesOrderByWithRelationInput | Prisma.Word_list_categoriesOrderByWithRelationInput[]
+  cursor?: Prisma.Word_list_categoriesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Word_list_categoriesScalarFieldEnum | Prisma.Word_list_categoriesScalarFieldEnum[]
 }
 
 /**

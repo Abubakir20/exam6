@@ -1,6 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import 'dotenv/config';
+import cookieParser from 'cookie-parser';
+import { env } from './config';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -18,7 +20,8 @@ export default class App {
         }),
     );
     
-    app.enableCors({ origin: '*'});
+    app.use(cookieParser());
+    app.enableCors({ origin: env.CLIENT_URL.split(','), credentials: true });
 
     const config = new DocumentBuilder()
       .setTitle('API Documentation')

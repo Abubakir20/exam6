@@ -4,7 +4,6 @@ import { RedisService } from '../../config/redis/redis.service';
 import { SignInDto } from './dto/sign-in.dto';
 import { Crypt } from '../../infrastructure/lib/Crypt';
 import { Token } from '../../infrastructure/lib/Token';
-import { successRes } from '../../core/helper/success-response';
 import {
   getUserPermissions,
   PERMISSIONS_TTL,
@@ -44,6 +43,6 @@ export class AuthService {
       PERMISSIONS_TTL,
     );
 
-    return successRes({ accessToken, permissions: [...permissions] });
+    return { accessToken, permissions: [...permissions] };
   }
 }

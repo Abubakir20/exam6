@@ -1,9 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import AddToList from '../components/AddToList'
 import Header from '../components/Header'
+import SaveIcon from '../components/SaveIcon'
 import type { Dictionary, PartOfSpeech, Word } from '../types'
 import { cefrRange } from '../utils'
+import { usePolling } from '../usePolling'
+import { useSavedWords } from '../useSavedWords'
 
 export default function Words() {
   const navigate = useNavigate()
@@ -16,30 +20,59 @@ export default function Words() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  useEffect(() => {
+  const { saved, refresh } = useSavedWords()
+  const [adding, setAdding] = useState<Word | null>(null)
+
+  const knownIds = useRef<Set<number> | null>(null)
+  const [fresh, setFresh] = useState<Set<number>>(new Set())
+
+  function loadFilters() {
     api<Dictionary[]>('/dictionary/all').then(setDictionaries).catch(() => {})
     api<PartOfSpeech[]>('/part-of-speech/all').then(setParts).catch(() => {})
-  }, [])
+  }
 
-  useEffect(() => {
+  function load(silent: boolean) {
     const params = new URLSearchParams()
     if (search.trim()) params.set('search', search.trim())
     if (dictionaryId) params.set('dictionary_id', dictionaryId)
     if (partId) params.set('part_of_speech_id', partId)
 
-    const timer = setTimeout(() => {
-      setLoading(true)
-      api<Word[]>(`/word/all?${params}`)
-        .then((data) => {
-          setWords(data)
-          setError('')
-        })
-        .catch((err) => setError(err.message))
-        .finally(() => setLoading(false))
-    }, 300)
+    if (!silent) setLoading(true)
+    return api<Word[]>(`/word/all?${params}`)
+      .then((data) => {
+        const known = knownIds.current
+        if (known && silent) {
+          const added = data.filter((w) => !known.has(w.id)).map((w) => w.id)
+          if (added.length) {
+            setFresh(new Set(added))
+            setTimeout(() => setFresh(new Set()), 2500)
+          }
+        }
+        knownIds.current = new Set(data.map((w) => w.id))
+        setWords(data)
+        setError('')
+      })
+      .catch((err) => {
+        if (!silent) setError(err.message)
+      })
+      .finally(() => {
+        if (!silent) setLoading(false)
+      })
+  }
 
+  useEffect(() => {
+    loadFilters()
+  }, [])
+
+  useEffect(() => {
+    const timer = setTimeout(() => load(false), 300)
     return () => clearTimeout(timer)
   }, [search, dictionaryId, partId])
+
+  usePolling(() => {
+    load(true)
+    loadFilters()
+  }, 3000)
 
   return (
     <>
@@ -89,25 +122,36 @@ export default function Words() {
             const first = word.meanings[0]
             const level = cefrRange(word.meanings)
             return (
-              <button key={word.id} className="row" onClick={() => navigate(`/words/${word.id}`)}>
-                <div className="row-main">
-                  <div className="row-top">
-                    <span className="word">{word.value}</span>
-                    <span className="pos">{word.partOfSpeech?.short_title}</span>
-                    {word.pronunciations[0] && <span className="ipa">{word.pronunciations[0].value}</span>}
-                    {first?.short_value && <span className="short">{first.short_value}</span>}
+              <div key={word.id} className={fresh.has(word.id) ? 'row fresh' : 'row'}>
+                <button className="row-open" onClick={() => navigate(`/words/${word.id}`)}>
+                  <div className="row-main">
+                    <div className="row-top">
+                      <span className="word">{word.value}</span>
+                      <span className="pos">{word.partOfSpeech?.short_title}</span>
+                      {word.pronunciations[0] && <span className="ipa">{word.pronunciations[0].value}</span>}
+                      {first?.short_value && <span className="short">{first.short_value}</span>}
+                    </div>
+                    {first && <div className="row-meaning">{first.value}</div>}
                   </div>
-                  {first && <div className="row-meaning">{first.value}</div>}
-                </div>
-                <div className="row-side">
-                  {word.meanings.length > 1 && <span className="muted small">{word.meanings.length} meanings</span>}
-                  {level && <span className="badge">{level}</span>}
-                </div>
-              </button>
+                  <div className="row-side">
+                    {word.meanings.length > 1 && <span className="muted small">{word.meanings.length} meanings</span>}
+                    {level && <span className="badge">{level}</span>}
+                  </div>
+                </button>
+                <button
+                  className={saved.has(word.id) ? 'icon-btn saved' : 'icon-btn'}
+                  aria-label={saved.has(word.id) ? `${word.value} is saved, change lists` : `Save ${word.value} to a list`}
+                  title={saved.has(word.id) ? 'Saved' : 'Save to a list'}
+                  onClick={() => setAdding(word)}
+                >
+                  <SaveIcon saved={saved.has(word.id)} />
+                </button>
+              </div>
             )
           })}
         </div>
       </main>
+      {adding && <AddToList word={adding} onClose={() => setAdding(null)} onSaved={refresh} />}
     </>
   )
 }

@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
+import AddToList from '../components/AddToList'
 import Header from '../components/Header'
+import SaveIcon from '../components/SaveIcon'
 import type { Word } from '../types'
 import { cefrRange } from '../utils'
+import { usePolling } from '../usePolling'
+import { useSavedWords } from '../useSavedWords'
 
 function highlight(text: string, word: string) {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -15,13 +19,27 @@ export default function WordDetail() {
   const { id } = useParams()
   const [word, setWord] = useState<Word | null>(null)
   const [error, setError] = useState('')
+  const { saved, refresh } = useSavedWords()
+  const [adding, setAdding] = useState(false)
+
+  function load(silent: boolean) {
+    api<Word>(`/word/${id}/details`)
+      .then((data) => {
+        setWord(data)
+        setError('')
+      })
+      .catch((err) => {
+        if (!silent || err.status === 404) setError(err.message)
+      })
+  }
 
   useEffect(() => {
     setWord(null)
-    api<Word>(`/word/${id}/details`)
-      .then(setWord)
-      .catch((err) => setError(err.message))
+    setError('')
+    load(false)
   }, [id])
+
+  usePolling(() => load(true), 3000)
 
 
   if (error) {
@@ -66,6 +84,11 @@ export default function WordDetail() {
         </div>
 
         <h1 className="headword">{word.value}</h1>
+
+        <button className={saved.has(word.id) ? 'btn add-btn saved' : 'btn dark add-btn'} onClick={() => setAdding(true)}>
+          <SaveIcon saved={saved.has(word.id)} />
+          {saved.has(word.id) ? 'Saved' : 'Save to list'}
+        </button>
 
         {word.pronunciations.length > 0 && (
           <div className="pron-list">
@@ -178,6 +201,7 @@ export default function WordDetail() {
           </aside>
         </div>
       </main>
+      {adding && <AddToList word={word} onClose={() => setAdding(false)} onSaved={refresh} />}
     </>
   )
 }

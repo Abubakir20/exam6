@@ -102,3 +102,18 @@ export type Examples = Prisma.ExamplesModel
  * 
  */
 export type Pronunciations = Prisma.PronunciationsModel
+/**
+ * Model Word_list_categories
+ * 
+ */
+export type Word_list_categories = Prisma.Word_list_categoriesModel
+/**
+ * Model Word_lists
+ * 
+ */
+export type Word_lists = Prisma.Word_listsModel
+/**
+ * Model Word_list_items
+ * 
+ */
+export type Word_list_items = Prisma.Word_list_itemsModel

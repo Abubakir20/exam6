@@ -13,6 +13,11 @@ export class Token {
     });
   }
 
+  static getExpiration(token: string): Date | undefined {
+    const payload = this.jwt.decode<{ exp?: number } | null>(token);
+    return payload?.exp ? new Date(payload.exp * 1000) : undefined;
+  }
+
   static async verifyToken(token: string): Promise<IPayload> {
     try {
       const verifiedData = await this.jwt.verifyAsync(token, {

@@ -67,7 +67,10 @@ export const ModelName = {
   Meanings: 'Meanings',
   Meaning_properties: 'Meaning_properties',
   Examples: 'Examples',
-  Pronunciations: 'Pronunciations'
+  Pronunciations: 'Pronunciations',
+  Word_list_categories: 'Word_list_categories',
+  Word_lists: 'Word_lists',
+  Word_list_items: 'Word_list_items'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -270,6 +273,42 @@ export const PronunciationsScalarFieldEnum = {
 } as const
 
 export type PronunciationsScalarFieldEnum = (typeof PronunciationsScalarFieldEnum)[keyof typeof PronunciationsScalarFieldEnum]
+
+
+export const Word_list_categoriesScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  dictionary_id: 'dictionary_id',
+  parent_id: 'parent_id',
+  title: 'title',
+  description: 'description',
+  list_count: 'list_count',
+  word_count: 'word_count',
+  position: 'position'
+} as const
+
+export type Word_list_categoriesScalarFieldEnum = (typeof Word_list_categoriesScalarFieldEnum)[keyof typeof Word_list_categoriesScalarFieldEnum]
+
+
+export const Word_listsScalarFieldEnum = {
+  id: 'id',
+  category_id: 'category_id',
+  title: 'title',
+  description: 'description',
+  word_count: 'word_count',
+  position: 'position'
+} as const
+
+export type Word_listsScalarFieldEnum = (typeof Word_listsScalarFieldEnum)[keyof typeof Word_listsScalarFieldEnum]
+
+
+export const Word_list_itemsScalarFieldEnum = {
+  word_list_id: 'word_list_id',
+  word_id: 'word_id',
+  position: 'position'
+} as const
+
+export type Word_list_itemsScalarFieldEnum = (typeof Word_list_itemsScalarFieldEnum)[keyof typeof Word_list_itemsScalarFieldEnum]
 
 
 export const SortOrder = {

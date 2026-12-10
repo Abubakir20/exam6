@@ -31,20 +31,21 @@ model Roles {
 }
 
 model User {
-  id              Int                @id @default(autoincrement())
-  username        String             @unique
-  first_name      String
-  last_name       String
-  phone           String
-  email           String             @unique
-  profile_image   String?
-  gender          Gender
-  hashedPassword  String
-  birth_date      String
-  createdAt       DateTime           @default(now())
-  updatedAt       DateTime           @updatedAt
-  userRoles       UserRoles[]
-  userPermissions User_permissions[]
+  id                 Int                    @id @default(autoincrement())
+  username           String                 @unique
+  first_name         String
+  last_name          String
+  phone              String
+  email              String                 @unique
+  profile_image      String?
+  gender             Gender
+  hashedPassword     String
+  birth_date         String
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  userRoles          UserRoles[]
+  userPermissions    User_permissions[]
+  wordListCategories Word_list_categories[]
 }
 
 model UserRoles {
@@ -146,28 +147,30 @@ model Properties {
 }
 
 model Dictionaries {
-  id                 Int       @id @default(autoincrement())
+  id                 Int                    @id @default(autoincrement())
   title              String
   description        String?
   source_language_id Int
   target_language_id Int
-  word_count         Int       @default(0)
-  is_active          Boolean   @default(true)
-  sourceLanguage     Languages @relation("SourceLanguage", fields: [source_language_id], references: [id])
-  targetLanguage     Languages @relation("TargetLanguage", fields: [target_language_id], references: [id])
+  word_count         Int                    @default(0)
+  is_active          Boolean                @default(true)
+  sourceLanguage     Languages              @relation("SourceLanguage", fields: [source_language_id], references: [id])
+  targetLanguage     Languages              @relation("TargetLanguage", fields: [target_language_id], references: [id])
   words              Words[]
+  wordListCategories Word_list_categories[]
 }
 
 model Words {
-  id                Int              @id @default(autoincrement())
+  id                Int               @id @default(autoincrement())
   dictionary_id     Int
   part_of_speech_id Int
   value             String
   normalized_value  String
-  dictionary        Dictionaries     @relation(fields: [dictionary_id], references: [id])
-  partOfSpeech      Part_of_speech   @relation(fields: [part_of_speech_id], references: [id])
+  dictionary        Dictionaries      @relation(fields: [dictionary_id], references: [id])
+  partOfSpeech      Part_of_speech    @relation(fields: [part_of_speech_id], references: [id])
   meanings          Meanings[]
   pronunciations    Pronunciations[]
+  wordListItems     Word_list_items[]
 
   @@index([dictionary_id, normalized_value])
 }
@@ -212,4 +215,44 @@ model Pronunciations {
   audio       String?
   word        Words                  @relation(fields: [word_id], references: [id])
   category    Pronuncation_categoies @relation(fields: [category_id], references: [id])
+}
+
+model Word_list_categories {
+  id            Int                    @id @default(autoincrement())
+  user_id       Int
+  dictionary_id Int
+  parent_id     Int?
+  title         String                 @db.VarChar(128)
+  description   String?
+  list_count    Int                    @default(0)
+  word_count    Int                    @default(0)
+  position      Int                    @default(1)
+  user          User                   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  dictionary    Dictionaries           @relation(fields: [dictionary_id], references: [id])
+  parent        Word_list_categories?  @relation("CategoryTree", fields: [parent_id], references: [id], onDelete: Cascade)
+  children      Word_list_categories[] @relation("CategoryTree")
+  wordLists     Word_lists[]
+
+  @@index([user_id, dictionary_id])
+}
+
+model Word_lists {
+  id          Int                  @id @default(autoincrement())
+  category_id Int
+  title       String               @db.VarChar(128)
+  description String?
+  word_count  Int                  @default(0)
+  position    Int                  @default(1)
+  category    Word_list_categories @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  items       Word_list_items[]
+}
+
+model Word_list_items {
+  word_list_id Int
+  word_id      Int
+  position     Int        @default(1)
+  wordList     Word_lists @relation(fields: [word_list_id], references: [id], onDelete: Cascade)
+  word         Words      @relation(fields: [word_id], references: [id], onDelete: Cascade)
+
+  @@id([word_list_id, word_id])
 }

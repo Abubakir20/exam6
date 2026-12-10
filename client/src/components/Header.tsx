@@ -1,21 +1,17 @@
-import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { api } from '../api'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
-import type { Me } from '../types'
 
 export default function Header() {
-  const { logout } = useAuth()
+  const { me, logout } = useAuth()
   const navigate = useNavigate()
-  const [me, setMe] = useState<Me | null>(null)
 
-  useEffect(() => {
-    api<Me>('/user/me').then(setMe).catch(() => setMe(null))
-  }, [])
-
-  function signOut() {
-    logout()
-    navigate('/login', { replace: true })
+  async function signOut() {
+    try {
+      await logout()
+      navigate('/login', { replace: true })
+    } catch {
+      alert('Could not sign out. Please try again.')
+    }
   }
 
   return (
@@ -24,6 +20,10 @@ export default function Header() {
         <span className="logo small">V</span>
         <span>Vocabulary</span>
       </Link>
+      <nav className="nav">
+        <NavLink to="/words">Dictionary</NavLink>
+        <NavLink to="/lists">My lists</NavLink>
+      </nav>
       <div className="topbar-right">
         {me && (
           <span className="avatar" title={`${me.first_name} ${me.last_name}`}>

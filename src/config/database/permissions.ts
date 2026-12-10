@@ -80,4 +80,21 @@ export const permissions = [
   { resource: 'pronunciation', action: 'get' },
   { resource: 'pronunciation', action: 'update' },
   { resource: 'pronunciation', action: 'delete' },
+
+  { resource: 'word-list-category', action: 'create' },
+  { resource: 'word-list-category', action: 'get-all' },
+  { resource: 'word-list-category', action: 'get' },
+  { resource: 'word-list-category', action: 'update' },
+  { resource: 'word-list-category', action: 'delete' },
+
+  { resource: 'word-list', action: 'create' },
+  { resource: 'word-list', action: 'get-all' },
+  { resource: 'word-list', action: 'get' },
+  { resource: 'word-list', action: 'update' },
+  { resource: 'word-list', action: 'delete' },
+
+  { resource: 'word-list-item', action: 'create' },
+  { resource: 'word-list-item', action: 'get-all' },
+  { resource: 'word-list-item', action: 'update' },
+  { resource: 'word-list-item', action: 'delete' },
 ];

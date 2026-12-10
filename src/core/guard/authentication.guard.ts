@@ -1,7 +1,13 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { RequiresKey } from '../decorator/requires.decorator';
+import { ACCESS_COOKIE } from '../helper/auth-cookie';
 import { Token } from '../../infrastructure/lib/Token';
 
 @Injectable()
@@ -16,24 +22,32 @@ export class AuthenticationGuard implements CanActivate {
 
     const request: Request = context.switchToHttp().getRequest();
 
-    if (!request.headers.authorization) {
-      if (requiredPermissions.length === 0) {
+    const token = this.getToken(request);
+
+    if (token) {
+      try {
+        request['user'] = await Token.verifyToken(token);
         return true;
-      } else {
-        return false;
+      } catch (error) {
+        if (requiredPermissions.length) {
+          throw error;
+        }
+        return true;
       }
     }
 
-    const [bearer, token] = request.headers.authorization.split(' ');
-    if (!bearer || bearer != 'Bearer' || !token) {
-      return false;
+    if (requiredPermissions.length) {
+      throw new UnauthorizedException('You are not signed in');
     }
+    return true;
+  }
 
-    try {
-      request['user'] = await Token.verifyToken(token);
-      return true;
-    } catch (error) {
-      return false;
+  private getToken(request: Request): string | undefined {
+    const cookie = request.cookies?.[ACCESS_COOKIE];
+    if (cookie) {
+      return cookie;
     }
+    const [type, token] = request.headers.authorization?.split(' ') ?? [];
+    return type === 'Bearer' ? token : undefined;
   }
 }

@@ -4,14 +4,15 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 
 export default function Login() {
-  const { token, login } = useAuth()
+  const { me, loading: checking, login } = useAuth()
   const navigate = useNavigate()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  if (token) return <Navigate to="/words" replace />
+  if (checking) return <div className="empty">Loading…</div>
+  if (me) return <Navigate to="/words" replace />
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()

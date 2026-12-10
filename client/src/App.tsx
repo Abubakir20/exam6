@@ -3,6 +3,8 @@ import { AuthProvider, RequireAuth } from './auth'
 import Login from './pages/Login'
 import Words from './pages/Words'
 import WordDetail from './pages/WordDetail'
+import Lists from './pages/Lists'
+import ListDetail from './pages/ListDetail'
 
 export default function App() {
   return (
@@ -23,6 +25,22 @@ export default function App() {
             element={
               <RequireAuth>
                 <WordDetail />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/lists"
+            element={
+              <RequireAuth>
+                <Lists />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/lists/:id"
+            element={
+              <RequireAuth>
+                <ListDetail />
               </RequireAuth>
             }
           />

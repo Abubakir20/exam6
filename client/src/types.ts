@@ -65,6 +65,30 @@ export interface Word {
   pronunciations: Pronunciation[]
 }
 
+export interface WordList {
+  id: number
+  category_id: number
+  title: string
+  description: string | null
+  word_count: number
+}
+
+export interface WordListCategory {
+  id: number
+  dictionary_id: number
+  parent_id: number | null
+  title: string
+  description: string | null
+  list_count: number
+  word_count: number
+  wordLists: WordList[]
+}
+
+export interface WordListDetail extends WordList {
+  category: Omit<WordListCategory, 'wordLists'>
+  items: { word_id: number; position: number; word: Word }[]
+}
+
 export interface Me {
   id: number
   username: string

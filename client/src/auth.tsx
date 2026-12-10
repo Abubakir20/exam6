@@ -1,34 +1,47 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
-import { api, tokenStore } from './api'
+import { api, UNAUTHORIZED_EVENT } from './api'
+import type { Me } from './types'
 
 interface AuthValue {
-  token: string | null
+  me: Me | null
+  loading: boolean
   login: (login: string, password: string) => Promise<void>
-  logout: () => void
+  logout: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState(tokenStore.get())
+  const [me, setMe] = useState<Me | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    localStorage.removeItem('accessToken')
+    const onUnauthorized = () => setMe(null)
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+    api<Me>('/user/me')
+      .then(setMe)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+  }, [])
 
   async function login(login: string, password: string) {
-    const data = await api<{ accessToken: string }>('/auth/sign-in', {
+    await api('/auth/sign-in', {
       method: 'POST',
       body: JSON.stringify({ login, password }),
     })
-    tokenStore.set(data.accessToken)
-    setToken(data.accessToken)
+    setMe(await api<Me>('/user/me'))
   }
 
-  function logout() {
-    tokenStore.clear()
-    setToken(null)
+  async function logout() {
+    await api('/auth/sign-out', { method: 'POST' })
+    setMe(null)
   }
 
-  return <AuthContext.Provider value={{ token, login, logout }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ me, loading, login, logout }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
@@ -38,7 +51,8 @@ export function useAuth() {
 }
 
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { token } = useAuth()
-  if (!token) return <Navigate to="/login" replace />
+  const { me, loading } = useAuth()
+  if (loading) return <div className="empty">Loading…</div>
+  if (!me) return <Navigate to="/login" replace />
   return children
 }
